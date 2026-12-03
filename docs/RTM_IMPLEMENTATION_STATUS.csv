@@ -10,7 +10,7 @@ R-008,IMPLEMENTED_TESTED,RawEvent recv_wall_ns/recv_mono_ns; DiffDepth metadata;
 R-009,IMPLEMENTED_TESTED,src/baq_hft/replay.py order=event/arrival; tests/test_edl_replay.py,
 R-010,IMPLEMENTED_TESTED,src/baq_hft/validity.py ValidityMonitor; tests/test_validity.py,
 R-011,IMPLEMENTED_LIVE,official @rpiDepth@500ms + /fapi/v1/rpiDepth; data/capture_rpi; reports/g0_rpi.md,
-R-012,IMPLEMENTED_PARTIAL,atomic Parquet replace + manifest; tests/test_edl_replay.py; no process-crash kill test,
+R-012,IMPLEMENTED_TESTED,atomic Parquet replace + recover/quarantine + manifest rebuild; tests/test_edl_recovery.py,
 R-013,IMPLEMENTED_TESTED,book_digest repeat equality; reports/g0_capture_60s.md G0-E,
 R-014,IMPLEMENTED_TESTED,multi_level_ofi; FeatureEngine 1/5/10/30/60s; tests/test_features.py,
 R-015,IMPLEMENTED_TESTED,tbi_from_trades q/nq; tests/test_labels_experiment.py,

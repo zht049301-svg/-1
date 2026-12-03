@@ -1,0 +1,20 @@
+{
+  "promoted": [],
+  "quarantined": [],
+  "invalid_final": [],
+  "manifest": {
+    "files": [
+      {
+        "path": "symbol=BTCUSDT\\date=2026-12-03\\diffs.parquet",
+        "sha256": "8df76366601d384942ff99b2205a3461503fdbec3b492da68781c01a41196bfb",
+        "size": 3623570
+      },
+      {
+        "path": "symbol=BTCUSDT\\date=2026-12-03\\trades.parquet",
+        "sha256": "a65defa88cd615ad6e9f677882110e50bde3679fc2c70eb581f31a619c5c5ebf",
+        "size": 1202011
+      }
+    ],
+    "count": 2
+  }
+}

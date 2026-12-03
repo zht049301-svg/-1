@@ -19,6 +19,7 @@ COMMANDS = {
     "sim": "baq_hft.run_sim",
     "maker": "baq_hft.run_maker_study",
     "parity": "baq_hft.run_parity",
+    "recover-store": "baq_hft.run_recover_store",
     "benchmark": "baq_hft.run_benchmark",
     "exchange-info": "baq_hft.run_exchange_info",
     "cost-precheck": "baq_hft.run_cost_precheck",

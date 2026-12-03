@@ -7,7 +7,7 @@
 | P0 | 隔离/单元测试 | `pytest` 62 passed; no key/account/order module | PASS |
 | P1 | G0-A | 195,819 raw lines; depth/bookTicker/aggTrade counts match normalized | PASS |
 | P2 | G0-B/G0-D | 578 diffs; `LIVE_VALID`; controlled reconnect/resync | PASS_CONTROLLED |
-| P3 | G0-E | replay digest repeat equality; 570 live feature vectors | PASS |
+| P3 | G0-E + recovery | replay digest repeat equality; 570 live feature vectors; recover-store | PASS |
 | P3.5 | cost precheck | 5/10/30/60s CostCoverage < 1 | NO-GO |
 | P4 | G0-F + parity | feature digest repeat equality; streaming/direct parity | PASS |
 | P5 | experiment protocol | registry, purge/embargo, bootstrap, RC, approx DSR | PARTIAL |

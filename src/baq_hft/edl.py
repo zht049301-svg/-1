@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -239,6 +240,49 @@ class ParquetEventStore:
             )
             for _, row in frame.iterrows()
         ]
+
+    def recover(self) -> dict:
+        """Recover safe temporary partitions and rebuild the manifest.
+
+        A valid ``*.parquet.tmp`` whose final partition is missing is promoted
+        with an atomic replace.  Corrupt temporaries are moved to a local
+        ``quarantine/`` directory, never silently deleted.  Existing final
+        partitions are never overwritten by recovery.
+        """
+        quarantine = self.root / "quarantine"
+        promoted = []
+        quarantined = []
+        invalid_final = []
+        for temporary in sorted(self.root.rglob("*.parquet.tmp")):
+            final = temporary.with_name(temporary.name.removesuffix(".tmp"))
+            try:
+                pd.read_parquet(temporary, engine="fastparquet")
+            except Exception as exc:  # pragma: no cover - engine-specific text
+                quarantine.mkdir(parents=True, exist_ok=True)
+                target = quarantine / f"{temporary.name}.{time.time_ns()}.corrupt"
+                os.replace(temporary, target)
+                quarantined.append({"path": str(temporary), "reason": str(exc)})
+                continue
+            if final.exists():
+                quarantine.mkdir(parents=True, exist_ok=True)
+                target = quarantine / f"{temporary.name}.{time.time_ns()}.duplicate"
+                os.replace(temporary, target)
+                quarantined.append({"path": str(temporary), "reason": "final already exists"})
+                continue
+            os.replace(temporary, final)
+            promoted.append(str(final))
+        for path in sorted(self.root.rglob("*.parquet")):
+            try:
+                pd.read_parquet(path, engine="fastparquet")
+            except Exception as exc:  # pragma: no cover - engine-specific text
+                invalid_final.append({"path": str(path), "reason": str(exc)})
+        manifest = self.manifest() if self.root.exists() else {"files": [], "count": 0}
+        return {
+            "promoted": promoted,
+            "quarantined": quarantined,
+            "invalid_final": invalid_final,
+            "manifest": manifest,
+        }
 
     def manifest(self) -> dict:
         files = []

@@ -8,10 +8,10 @@
 
 | 阶段 | 状态 | 证据 |
 |---|---|---|
-| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`65` 测试、无 Key/账户/下单 |
+| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`66` 测试、无 Key/账户/下单 |
 | P1 公共 WS 采集 | PASS | `/public` + `/market` 双连接；60s 采集 195,819 条原始消息 |
 | P2 Snapshot + Diff / DataValidity | PASS | `U/u/pu`、六状态、缺口 INVALID、重同步受控注入 |
-| P3 Parquet + 确定性回放 | PASS | 同输入同 digest；`reports/g0_capture_60s.md` |
+| P3 Parquet + 确定性回放 | PASS | 同输入同 digest；`reports/g0_capture_60s.md`；`recover-store` 验证 |
 | P3.5 成本预检 | PASS / 策略 NO-GO | 5/10/30/60s Taker CostCoverage 全部 FAIL |
 | P4 H01–H09 | IMPLEMENTED | H01/H02/H04/H05/H06/H08/H09 + H03/H07 `NEW_PROPOSAL` 组合定义；1/5/10/30/60s 窗口 |
 | P4 parity | PASS | `parity_60s_event/arrival`：streaming vs direct book/feature digest 相同 |
