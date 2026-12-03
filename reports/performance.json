@@ -3,43 +3,58 @@
   "layers": {
     "parse": {
       "samples": 3000,
-      "p50_ns": 2800.0,
-      "p95_ns": 4600.0,
-      "p99_ns": 5500.0,
-      "p999_ns": 11000.0,
-      "mean_ns": 6213.533333333334,
-      "throughput_per_second": 160939.02556784652
+      "p50_ns": 2900.0,
+      "p95_ns": 3100.0,
+      "p99_ns": 4200.0,
+      "p999_ns": 13300.0,
+      "mean_ns": 5876.9,
+      "throughput_per_second": 170157.7362214773
     },
     "book_update": {
       "samples": 3000,
       "p50_ns": 700.0,
-      "p95_ns": 1000.0,
-      "p99_ns": 1300.0,
-      "p999_ns": 3200.0,
-      "mean_ns": 747.1333333333333,
-      "throughput_per_second": 1338449.183545998
+      "p95_ns": 800.0,
+      "p99_ns": 900.0,
+      "p999_ns": 3800.0,
+      "mean_ns": 743.2666666666667,
+      "throughput_per_second": 1345412.1445869585
     },
     "feature_update": {
       "samples": 3000,
       "p50_ns": 10100.0,
-      "p95_ns": 14800.0,
-      "p99_ns": 16900.0,
-      "p999_ns": 19800.0,
-      "mean_ns": 10616.433333333332,
-      "throughput_per_second": 94193.59295180741
+      "p95_ns": 10300.0,
+      "p99_ns": 13600.0,
+      "p999_ns": 18200.0,
+      "mean_ns": 10153.333333333334,
+      "throughput_per_second": 98489.8227183191
     },
     "replay_batch": {
       "samples": 3,
-      "p50_ns": 179900.0,
-      "p95_ns": 181600.0,
-      "p99_ns": 181600.0,
-      "p999_ns": 181600.0,
-      "mean_ns": 180200,
-      "throughput_per_second": 5549.389567147614
+      "p50_ns": 179200.0,
+      "p95_ns": 180800.0,
+      "p99_ns": 180800.0,
+      "p999_ns": 180800.0,
+      "mean_ns": 179733.33333333334,
+      "throughput_per_second": 5563.79821958457
     },
     "parquet_write": {
       "samples": 1,
-      "elapsed_ns": 82397800
+      "elapsed_ns": 82790100
+    },
+    "long_run": {
+      "events": 2000,
+      "elapsed_ns": 1575071200,
+      "cpu_ns": 1562500000,
+      "throughput_per_second": 1269.783867548337
+    },
+    "cpu": {
+      "wall_ns": 1720499700,
+      "process_ns": 1703125000,
+      "utilization_ratio": 0.9899013641211329
+    },
+    "rss": {
+      "start_bytes": 0,
+      "end_bytes": 0
     },
     "memory": {
       "peak_bytes": 158432
@@ -58,11 +73,11 @@
     "book_update": "MEASURED",
     "feature_compute": "MEASURED",
     "write": "MEASURED",
-    "cpu": "NOT_MEASURED",
+    "cpu": "MEASURED",
     "memory_peak": "MEASURED",
     "disk_write": "MEASURED",
     "replay_speed": "MEASURED",
-    "long_run_stability": "NOT_MEASURED",
+    "long_run_stability": "MEASURED",
     "reconnect_time": "CONTROLLED_ONLY"
   }
 }

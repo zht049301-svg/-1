@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Callable, Iterable
 
 from websockets.asyncio.client import connect
@@ -24,6 +24,7 @@ class CollectorStats:
     errors: int = 0
     messages: int = 0
     last_error: str | None = None
+    reconnect_latency_ms: list[float] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -60,6 +61,7 @@ async def _collect_group(
     count = 0
     deadline = asyncio.get_running_loop().time() + seconds
     reconnect_count = 0
+    failure_started: float | None = None
     while True:
         remaining = deadline - asyncio.get_running_loop().time()
         if remaining <= 0:
@@ -68,6 +70,11 @@ async def _collect_group(
             async with connector(build_url(category, streams)) as websocket:
                 if stats:
                     stats.connections += 1
+                    if failure_started is not None:
+                        stats.reconnect_latency_ms.append(
+                            (time.perf_counter() - failure_started) * 1000
+                        )
+                        failure_started = None
                 while True:
                     remaining = deadline - asyncio.get_running_loop().time()
                     if remaining <= 0:
@@ -93,6 +100,7 @@ async def _collect_group(
         except asyncio.CancelledError:
             raise
         except Exception as exc:
+            failure_started = time.perf_counter()
             if stats:
                 stats.errors += 1
                 stats.last_error = f"{type(exc).__name__}: {exc}"

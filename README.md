@@ -24,7 +24,7 @@ P6 Taker-Taker 模拟
 P7 滑点压力测试
 P8 No-trade Paper 控制（Taker NO-GO 下 0 笔）
 P4–P8 扩展：H01–H09、Reality Check/近似 DSR、逐档撮合、RPI 独立盘口
-当前测试：66 passed；G0/RPI/性能/Paper/Maker/Parity/Recovery 均有报告。
+当前测试：68 passed；G0/RPI/性能/Paper/Maker/Parity/Recovery 均有报告。
 ```
 
 ## 运行

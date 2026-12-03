@@ -97,3 +97,5 @@ def test_controlled_disconnect_reconnects() -> None:
     assert stats.errors == 1
     assert stats.reconnects == 1
     assert stats.connections == 1
+    assert stats.reconnect_latency_ms
+    assert stats.reconnect_latency_ms[0] >= 0

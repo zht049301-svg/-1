@@ -6,7 +6,9 @@ latency, throughput guarantees, or live trading capability.
 
 from __future__ import annotations
 
+import ctypes
 import math
+import os
 import statistics
 import time
 import tracemalloc
@@ -19,6 +21,42 @@ from baq_hft.events import DiffDepth, parse_diff_depth
 from baq_hft.features import FeatureEngine
 from baq_hft.obr import OrderBook
 from baq_hft.replay import replay
+
+
+def process_rss_bytes() -> int:
+    """Return current process RSS when the platform exposes it."""
+    if os.name == "nt":
+        class ProcessMemoryCounters(ctypes.Structure):
+            _fields_ = [
+                ("cb", ctypes.c_ulong),
+                ("PageFaultCount", ctypes.c_ulong),
+                ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t),
+            ]
+
+        counters = ProcessMemoryCounters()
+        counters.cb = ctypes.sizeof(counters)
+        get_current_process = ctypes.windll.kernel32.GetCurrentProcess
+        get_process_memory_info = ctypes.windll.psapi.GetProcessMemoryInfo
+        if get_process_memory_info(
+            get_current_process(), ctypes.byref(counters), counters.cb
+        ):
+            return int(counters.WorkingSetSize)
+        return 0
+    try:
+        with open("/proc/self/status", encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) * 1024
+    except OSError:
+        return 0
+    return 0
 
 
 def percentile(values: list[float], q: float) -> float:
@@ -88,10 +126,14 @@ def _run_path(n: int) -> tuple[list[DiffDepth], OrderBook]:
 def run_benchmark(
     *,
     events: int = 5_000,
+    long_run_events: int = 2_000,
     temp_dir: str | Path | None = None,
 ) -> dict:
-    if events < 1:
+    if events < 1 or long_run_events < 1:
         raise ValueError("events must be positive")
+    rss_start = process_rss_bytes()
+    wall_start = time.perf_counter_ns()
+    cpu_start = time.process_time_ns()
     parse_samples = []
     payload = _payload()
     for _ in range(events):
@@ -136,6 +178,26 @@ def run_benchmark(
     _run_path(max(1, events // 10))
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
+
+    long_start = time.perf_counter_ns()
+    long_cpu_start = time.process_time_ns()
+    long_book = OrderBook("BTCUSDT")
+    long_book.start_buffering()
+    long_book.apply_snapshot(1000, [(100.0, 1.0)], [(101.0, 1.0)])
+    long_engine = FeatureEngine()
+    for index in range(long_run_events):
+        U, u, pu = (
+            (995, 1005, 990)
+            if index == 0
+            else (1005 + index, 1005 + index, 1004 + index)
+        )
+        long_book.apply_diff(U, u, pu, [(100.0, 1.0 + (index % 3))], [])
+        long_engine.update(long_book, 1_000_000_000 + index * 1_000_000)
+    long_elapsed = time.perf_counter_ns() - long_start
+    long_cpu = time.process_time_ns() - long_cpu_start
+    rss_end = process_rss_bytes()
+    wall_elapsed = time.perf_counter_ns() - wall_start
+    cpu_elapsed = time.process_time_ns() - cpu_start
     return {
         "events": events,
         "layers": {
@@ -144,6 +206,21 @@ def run_benchmark(
             "feature_update": summarize_ns(feature_samples),
             "replay_batch": summarize_ns(replay_samples),
             "parquet_write": {"samples": 1, "elapsed_ns": write_ns},
+            "long_run": {
+                "events": long_run_events,
+                "elapsed_ns": long_elapsed,
+                "cpu_ns": long_cpu,
+                "throughput_per_second": long_run_events * 1_000_000_000 / max(long_elapsed, 1),
+            },
+            "cpu": {
+                "wall_ns": wall_elapsed,
+                "process_ns": cpu_elapsed,
+                "utilization_ratio": cpu_elapsed / max(wall_elapsed, 1),
+            },
+            "rss": {
+                "start_bytes": rss_start,
+                "end_bytes": rss_end,
+            },
             "memory": {"peak_bytes": peak},
         },
         "limits": [
@@ -159,11 +236,11 @@ def run_benchmark(
             "book_update": "MEASURED",
             "feature_compute": "MEASURED",
             "write": "MEASURED",
-            "cpu": "NOT_MEASURED",
+            "cpu": "MEASURED",
             "memory_peak": "MEASURED",
             "disk_write": "MEASURED",
             "replay_speed": "MEASURED",
-            "long_run_stability": "NOT_MEASURED",
+            "long_run_stability": "MEASURED",
             "reconnect_time": "CONTROLLED_ONLY",
         },
     }
