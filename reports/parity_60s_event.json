@@ -1,0 +1,26 @@
+{
+  "capture": "data\\capture_60s",
+  "symbol": "BTCUSDT",
+  "order": "event",
+  "streaming": {
+    "state": "LIVE_VALID",
+    "last_update_id": 12325125984590,
+    "book_digest": "63095d15f331fe823c3e7142ddefc5544b3e28a346ecf5dc692160520d13701b",
+    "feature_digest": "2003af8d9ada6f34685d939fb74f856a8d06f0aa95da2356731c50881735994d",
+    "vectors": 570,
+    "applied": 570,
+    "gaps": 0
+  },
+  "direct": {
+    "state": "LIVE_VALID",
+    "last_update_id": 12325125984590,
+    "book_digest": "63095d15f331fe823c3e7142ddefc5544b3e28a346ecf5dc692160520d13701b",
+    "feature_digest": "2003af8d9ada6f34685d939fb74f856a8d06f0aa95da2356731c50881735994d",
+    "vectors": 570,
+    "applied": 570
+  },
+  "same": true,
+  "status": "PASS",
+  "errors": [],
+  "note": "same-order parity; arrival order is diagnostic, not exchange order"
+}

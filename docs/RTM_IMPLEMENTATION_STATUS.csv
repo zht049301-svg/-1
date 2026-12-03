@@ -24,7 +24,7 @@ R-022,IMPLEMENTED_TESTED,E0 midprice_return/E1 taker/E2 stress/E3 maker queue; t
 R-023,IMPLEMENTED_TESTED,latency_ms/quote_at_latency/partial_ratio/queue; tests/test_execution.py,
 R-024,IMPLEMENTED_LIVE,reports/exchange_filters.json; 50U minNotional=50/maxNotional=250,
 R-025,IMPLEMENTED_TESTED,reports/g0_capture_60s.md; controlled fault injection labeled,
-R-026,IMPLEMENTED_PARTIAL,deterministic FeatureEngine digest; no online feature daemon,
+R-026,IMPLEMENTED_TESTED,streaming BookFeed vs direct replay; event and arrival parity reports,
 R-027,IMPLEMENTED_TESTED,reports/stress_g0.json; every scenario label=ASSUMED,
 R-028,MEASURED_PARTIAL,reports/performance.md; 8 measured / 3 not measured / 1 controlled only,
 R-029,IMPLEMENTED_TESTED,reports/cost_precheck.json; all 5/10/30/60s FAIL,

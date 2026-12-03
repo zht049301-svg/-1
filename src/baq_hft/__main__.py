@@ -18,6 +18,7 @@ COMMANDS = {
     "stress": "baq_hft.run_stress",
     "sim": "baq_hft.run_sim",
     "maker": "baq_hft.run_maker_study",
+    "parity": "baq_hft.run_parity",
     "benchmark": "baq_hft.run_benchmark",
     "exchange-info": "baq_hft.run_exchange_info",
     "cost-precheck": "baq_hft.run_cost_precheck",

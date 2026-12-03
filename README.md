@@ -24,7 +24,7 @@ P6 Taker-Taker 模拟
 P7 滑点压力测试
 P8 No-trade Paper 控制（Taker NO-GO 下 0 笔）
 P4–P8 扩展：H01–H09、Reality Check/近似 DSR、逐档撮合、RPI 独立盘口
-当前测试：64 passed；G0/RPI/性能/Paper/Maker 探测均有报告。
+当前测试：65 passed；G0/RPI/性能/Paper/Maker/Parity 均有报告。
 ```
 
 ## 运行
@@ -44,6 +44,8 @@ reports/performance.md          本地性能
 reports/stress_g0.json          E2 压力情景（ASSUMED）
 reports/execution_sim_60s.json  t+latency E1 执行时间线
 reports/maker_study_60s.json    E3 Maker 队列探测（INSUFFICIENT_EVIDENCE）
+reports/parity_60s_event.json   在线/离线事件顺序 parity
+reports/parity_60s_arrival.json 在线/离线到达顺序 parity
 reports/forward_paper.json      P8 前向 Paper（0 交易）
 docs/IMPLEMENTATION_STATUS.md   当前实现与未证明项
 ```

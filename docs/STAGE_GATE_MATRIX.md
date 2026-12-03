@@ -9,7 +9,7 @@
 | P2 | G0-B/G0-D | 578 diffs; `LIVE_VALID`; controlled reconnect/resync | PASS_CONTROLLED |
 | P3 | G0-E | replay digest repeat equality; 570 live feature vectors | PASS |
 | P3.5 | cost precheck | 5/10/30/60s CostCoverage < 1 | NO-GO |
-| P4 | G0-F | feature digest repeat equality | PASS |
+| P4 | G0-F + parity | feature digest repeat equality; streaming/direct parity | PASS |
 | P5 | experiment protocol | registry, purge/embargo, bootstrap, RC, approx DSR | PARTIAL |
 | P6 | E1 execution | t+latency depth-walk; 50/100/250/500ms all negative | NO-GO_FOR_TAKER |
 | P7 | E2 stress | 6 ASSUMED scenarios + 50U account check | PASS_ASSUMPTION |

@@ -8,12 +8,13 @@
 
 | 阶段 | 状态 | 证据 |
 |---|---|---|
-| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`64` 测试、无 Key/账户/下单 |
+| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`65` 测试、无 Key/账户/下单 |
 | P1 公共 WS 采集 | PASS | `/public` + `/market` 双连接；60s 采集 195,819 条原始消息 |
 | P2 Snapshot + Diff / DataValidity | PASS | `U/u/pu`、六状态、缺口 INVALID、重同步受控注入 |
 | P3 Parquet + 确定性回放 | PASS | 同输入同 digest；`reports/g0_capture_60s.md` |
 | P3.5 成本预检 | PASS / 策略 NO-GO | 5/10/30/60s Taker CostCoverage 全部 FAIL |
 | P4 H01–H09 | IMPLEMENTED | H01/H02/H04/H05/H06/H08/H09 + H03/H07 `NEW_PROPOSAL` 组合定义；1/5/10/30/60s 窗口 |
+| P4 parity | PASS | `parity_60s_event/arrival`：streaming vs direct book/feature digest 相同 |
 | P5 实验/统计 | PARTIAL | IC、Purged WF、Block Bootstrap、Reality Check、SPA-style、DSR（可选试验方差）、注册表结果记录；exact Hansen SPA 未实现 |
 | P6 Taker 模拟 | PASS（研究） | 逐档 VWAP、固定延迟情景、部分成交、费用、50U 保证金、最小名义 |
 | P7 压力测试 | PASS（假设） | spread/slippage/depth/latency/partial 六情景，全部标 `ASSUMED` |
