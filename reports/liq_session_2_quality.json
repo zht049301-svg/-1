@@ -1,0 +1,30 @@
+{
+  "capture": "data\\liq_session_2",
+  "raw_lines": 80,
+  "event_count": 80,
+  "symbols": [
+    "AIAUSDT",
+    "ALGOUSDT",
+    "ASTERUSDT",
+    "BLESSUSDT",
+    "BTCUSDC",
+    "BTCUSDT",
+    "ETHUSDT",
+    "EVAAUSDT",
+    "FIGHTUSDT",
+    "JCTUSDT",
+    "LISTAUSDT",
+    "MEMEUSDT",
+    "PIEVERSEUSDT",
+    "SNXXUSDT",
+    "STRKUSDT",
+    "TRUMPUSDT",
+    "XMRUSDT",
+    "ZECUSDT"
+  ],
+  "status": "PASS",
+  "issues": [],
+  "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+  "um_only": true,
+  "cm_skipped": 0
+}

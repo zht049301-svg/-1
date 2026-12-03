@@ -10,6 +10,7 @@
 | 撮合延迟/队列如何建模 | 公开 LOB 模拟研究强调 queue position、latency race、部分成交和自身冲击；只有可见 L2 时无法恢复真实队列 | 固定/情景延迟、逐档吃单、queue-ahead、部分成交、压力矩阵 | 不能声称回放等于真实延迟；不能把 touch 当 maker 全成交；不能用 E3 作为通过依据 | 学术 / 工程 |
 | 数据质量如何证明 | 交易场所与工程实践把 sequence、duplicate、crossed book、skew、manifest/hash 作为独立检查 | A–F 分门、UNKNOWN 不升级为 PASS、受控故障注入与真实采集分开 | 只看“总行数”或“程序没报错”就宣称数据合格 | 工程 |
 | 多重检验如何报告 | White Reality Check 用 bootstrap 最大统计量；Hansen SPA 对弱策略再中心化；DSR 用试验次数/Sharpe 方差/偏度/峰度惩罚 | 保留族的最大统计量、再中心化、明确 `exact_hansen_2005=False` | 不能把 SPA-style 或近似 DSR 冒充正式 Hansen/DSR | 学术 |
+| 强平级联如何研究 | Binance 提供 `!forceOrder@arr` 公共快照流；每个 symbol 1s 内最多一条；研究文献强调 cascade 非线性、流动性和事件异质性 | 独立采集、按 1s 簇聚合、只做观察和前向 Wrapper | 不能把快照当完整逐笔账本；不能把强平方向当反手信号 | 官方 / 学术 |
 
 ## Sources
 
@@ -22,6 +23,7 @@
 - White (2000), “A Reality Check for Data Snooping”: <https://doi.org/10.1111/1468-0262.00152>
 - Hansen (2005), “A Test for Superior Predictive Ability”: <https://doi.org/10.1198/073500105000000063>
 - Bailey & López de Prado, Deflated Sharpe Ratio: <https://www.davidhbailey.com/dhbpapers/deflated-sharpe.pdf>
+- Binance All Market Liquidation Order Streams: <https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/ws-streams/market>
 
 ## 结论
 

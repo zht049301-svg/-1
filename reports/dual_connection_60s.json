@@ -1,0 +1,27 @@
+{
+  "capture": "data\\capture_60s",
+  "source": "OBSERVED_CAPTURE",
+  "duration_seconds": 70.686513,
+  "raw_lines": 195819,
+  "raw_sha256": "1a07fbdb654e268e3ace7b7c9097aa321bfcd5fba3c8025e764f090666f7e240",
+  "connections": {
+    "market": {
+      "messages": 35452,
+      "messages_per_second": 501.538,
+      "streams": {
+        "btcusdt@aggTrade": 35452
+      }
+    },
+    "public": {
+      "messages": 160367,
+      "messages_per_second": 2268.707,
+      "streams": {
+        "btcusdt@bookTicker": 159789,
+        "btcusdt@depth@100ms": 578
+      }
+    }
+  },
+  "total_messages": 195819,
+  "total_messages_per_second": 2770.246,
+  "note": "observed one 60s public capture; not a machine or network benchmark"
+}

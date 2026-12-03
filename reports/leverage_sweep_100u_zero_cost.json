@@ -1,0 +1,133 @@
+{
+  "assumptions": {
+    "gross_mean_bps": 0.0,
+    "sigma_bps": 8.5035,
+    "cost_bps": 0.0,
+    "initial_equity": 100.0,
+    "trials": 2000,
+    "trades_per_trial": 50,
+    "model": "ZERO_EDGE_NORMAL_APPROXIMATION"
+  },
+  "cases": [
+    {
+      "case": {
+        "leverage": 0.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 100.0,
+      "p05_terminal_u": 100.0,
+      "p95_terminal_u": 100.0,
+      "mean_terminal_u": 100.0,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.0
+    },
+    {
+      "case": {
+        "leverage": 1.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.99360557661286,
+      "p05_terminal_u": 98.97446297950674,
+      "p95_terminal_u": 101.03914369422534,
+      "mean_terminal_u": 100.00223311695754,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.0059424240895405486
+    },
+    {
+      "case": {
+        "leverage": 2.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.98518611399878,
+      "p05_terminal_u": 97.95593674550277,
+      "p95_terminal_u": 102.08565837212072,
+      "mean_terminal_u": 100.00460610655576,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.011859179999971747
+    },
+    {
+      "case": {
+        "leverage": 3.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.97402833015067,
+      "p05_terminal_u": 96.94441656191825,
+      "p95_terminal_u": 103.13914085101632,
+      "mean_terminal_u": 100.0071187009416,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.017754311699856595
+    },
+    {
+      "case": {
+        "leverage": 5.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.93787278834,
+      "p05_terminal_u": 94.94237249534977,
+      "p95_terminal_u": 105.2605641802966,
+      "mean_terminal_u": 100.01256166415587,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.029491020117425697
+    },
+    {
+      "case": {
+        "leverage": 10.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.78159320641572,
+      "p05_terminal_u": 90.05012171823293,
+      "p95_terminal_u": 110.65766822143783,
+      "mean_terminal_u": 100.0285946942394,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.0584710632003149
+    },
+    {
+      "case": {
+        "leverage": 20.0,
+        "trials": 2000,
+        "trades_per_trial": 50,
+        "initial_equity": 100.0,
+        "sigma_bps": 8.5035,
+        "cost_bps": 0.0,
+        "seed": 20261204
+      },
+      "median_terminal_u": 99.18784438391155,
+      "p05_terminal_u": 80.73997628040425,
+      "p95_terminal_u": 121.92464121067381,
+      "mean_terminal_u": 100.07096865505889,
+      "ruin_probability": 0.0,
+      "median_max_drawdown": 0.1147166894528987
+    }
+  ],
+  "conclusion": "With zero gross edge and positive round-trip cost, 0x is the expected-growth optimum; leverage only increases ruin risk."
+}

@@ -1,0 +1,279 @@
+{
+  "capture": "data/liquidations_300s",
+  "selected_windows": [
+    {
+      "window_start_ms": 1796331017000,
+      "count": 4,
+      "buy_notional": 119965.24908,
+      "sell_notional": 0,
+      "total_notional": 119965.24908,
+      "imbalance": 1.0,
+      "symbols": [
+        "BTCUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "ZECUSDT"
+      ]
+    },
+    {
+      "window_start_ms": 1796331008000,
+      "count": 1,
+      "buy_notional": 102577.54650000001,
+      "sell_notional": 0,
+      "total_notional": 102577.54650000001,
+      "imbalance": 1.0,
+      "symbols": [
+        "BTCUSDT"
+      ]
+    },
+    {
+      "window_start_ms": 1796331188000,
+      "count": 4,
+      "buy_notional": 84455.786615,
+      "sell_notional": 0,
+      "total_notional": 84455.786615,
+      "imbalance": 1.0,
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "HYPEUSDT",
+        "SOLUSDT"
+      ]
+    },
+    {
+      "window_start_ms": 1796331257000,
+      "count": 1,
+      "buy_notional": 0,
+      "sell_notional": 29363.766630000006,
+      "total_notional": 29363.766630000006,
+      "imbalance": -1.0,
+      "symbols": [
+        "BTCUSDT"
+      ]
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "count": 6,
+      "buy_notional": 24844.6678,
+      "sell_notional": 1441.5579420000001,
+      "total_notional": 26286.225742,
+      "imbalance": 0.8903183776819898,
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "MYXUSDT",
+        "SOLUSDT",
+        "XAUUSDT",
+        "ZECUSDT"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "window_start_ms": 1796331017000,
+      "symbol": "SOLUSDT",
+      "side": "BUY",
+      "entry_close": 67.91,
+      "pre_5m_bps": 28.056704075605232,
+      "post_1m_bps": 20.615520541893417,
+      "post_5m_bps": 26.5056692681509,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331017000,
+      "symbol": "XRPUSDT",
+      "side": "BUY",
+      "entry_close": 0.8545,
+      "pre_5m_bps": 25.812507333100587,
+      "post_1m_bps": 26.916325336454605,
+      "post_5m_bps": 36.27852545348142,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331017000,
+      "symbol": "BTCUSDT",
+      "side": "BUY",
+      "entry_close": 52164.0,
+      "pre_5m_bps": 27.91298530531172,
+      "post_1m_bps": 22.831838049228725,
+      "post_5m_bps": 43.70830457786967,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331017000,
+      "symbol": "ZECUSDT",
+      "side": "BUY",
+      "entry_close": 920.81,
+      "pre_5m_bps": 36.623249223390886,
+      "post_1m_bps": 38.335813034178216,
+      "post_5m_bps": 86.11982928074191,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331008000,
+      "symbol": "BTCUSDT",
+      "side": "BUY",
+      "entry_close": 52164.0,
+      "pre_5m_bps": 27.91298530531172,
+      "post_1m_bps": 22.831838049228725,
+      "post_5m_bps": 43.70830457786967,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331188000,
+      "symbol": "SOLUSDT",
+      "side": "BUY",
+      "entry_close": 68.28,
+      "pre_5m_bps": 54.4838757178634,
+      "post_1m_bps": -29.291154071471315,
+      "post_5m_bps": 10.251903925013739,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331188000,
+      "symbol": "HYPEUSDT",
+      "side": "BUY",
+      "entry_close": 64.278,
+      "pre_5m_bps": 99.7753091463327,
+      "post_1m_bps": -18.046610037648627,
+      "post_5m_bps": 44.64980242073313,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331188000,
+      "symbol": "BTCUSDT",
+      "side": "BUY",
+      "entry_close": 52471.3,
+      "pre_5m_bps": 58.910359634998244,
+      "post_1m_bps": -6.727487216822148,
+      "post_5m_bps": 2.05826804367204,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331188000,
+      "symbol": "ETHUSDT",
+      "side": "BUY",
+      "entry_close": 1616.5,
+      "pre_5m_bps": 47.3621401223201,
+      "post_1m_bps": -16.579028765852932,
+      "post_5m_bps": 3.402412619857298,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331257000,
+      "symbol": "BTCUSDT",
+      "side": "SELL",
+      "entry_close": 52436.0,
+      "pre_5m_bps": 29.244631630489515,
+      "post_1m_bps": -8.391181630940103,
+      "post_5m_bps": null,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "SOLUSDT",
+      "side": "BUY",
+      "entry_close": 67.91,
+      "pre_5m_bps": 28.056704075605232,
+      "post_1m_bps": 20.615520541893417,
+      "post_5m_bps": 26.5056692681509,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "ZECUSDT",
+      "side": "BUY",
+      "entry_close": 920.81,
+      "pre_5m_bps": 36.623249223390886,
+      "post_1m_bps": 38.335813034178216,
+      "post_5m_bps": 86.11982928074191,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "MYXUSDT",
+      "side": "SELL",
+      "entry_close": 0.03912,
+      "pre_5m_bps": 2.5568908207618257,
+      "post_1m_bps": 30.674846625766694,
+      "post_5m_bps": 5.112474437627412,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "ETHUSDT",
+      "side": "BUY",
+      "entry_close": 1608.88,
+      "pre_5m_bps": 12.944983818772293,
+      "post_1m_bps": 28.342698025956015,
+      "post_5m_bps": 30.393814330464952,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "BTCUSDT",
+      "side": "BUY",
+      "entry_close": 52164.0,
+      "pre_5m_bps": 27.91298530531172,
+      "post_1m_bps": 22.831838049228725,
+      "post_5m_bps": 43.70830457786967,
+      "post_15m_bps": null
+    },
+    {
+      "window_start_ms": 1796331042000,
+      "symbol": "XAUUSDT",
+      "side": "BUY",
+      "entry_close": 3752.1,
+      "pre_5m_bps": -8.627714135072129,
+      "post_1m_bps": -5.410303563336827,
+      "post_5m_bps": -12.739532528449615,
+      "post_15m_bps": null
+    }
+  ],
+  "summary": {
+    "events": 16,
+    "by_side": {
+      "BUY": {
+        "post_1m": {
+          "count": 14,
+          "mean_bps": 11.828758643364873,
+          "median_bps": 21.72367929556107,
+          "positive_share": 0.6428571428571429
+        },
+        "post_5m": {
+          "count": 14,
+          "mean_bps": 33.61936464972626,
+          "median_bps": 33.336169891973185,
+          "positive_share": 0.9285714285714286
+        },
+        "post_15m": {
+          "count": 0
+        }
+      },
+      "SELL": {
+        "post_1m": {
+          "count": 2,
+          "mean_bps": 11.141832497413295,
+          "median_bps": 11.141832497413295,
+          "positive_share": 0.5
+        },
+        "post_5m": {
+          "count": 1,
+          "mean_bps": 5.112474437627412,
+          "median_bps": 5.112474437627412,
+          "positive_share": 1.0
+        },
+        "post_15m": {
+          "count": 0
+        }
+      }
+    },
+    "status": "OBSERVATION_ONLY",
+    "note": "1m close observation; not executable fills and not a strategy verdict"
+  },
+  "errors": [],
+  "exploratory": true,
+  "selection_bias": "top windows by notional were selected after observing the capture",
+  "sample_warning": "16 symbol-window observations come from 5 overlapping liquidation windows; they are not independent trades.",
+  "boundary": "public klines only; observation, no order or fill"
+}

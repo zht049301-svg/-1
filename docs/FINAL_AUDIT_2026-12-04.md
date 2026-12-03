@@ -70,7 +70,7 @@ G0-C 为本地接收 skew，不是交易所网络延迟。
 
 - 实验注册表 append-only，失败结果保留
 - Purged Walk-Forward、Block Bootstrap、Reality Check、近似 DSR 已实现
-- 15 项泄漏审计：9 covered / 1 protocol / 4 partial / 1 open
+- 15 项泄漏审计：10 covered / 1 protocol / 3 partial / 1 open
 - 未闭合项：跨时段选择偏差，以及若干 `PARTIAL` 的状态/资金费/队列证据
 - exact Hansen SPA 和 online feature daemon 仍未实现；DSR 已支持显式 trial variance，
   无 trial variance 时仍标记为近似
@@ -86,6 +86,12 @@ TAKER-5-60S-V1 = NO-GO
 TAKER-LATENCY-SIM-V1 = NO-GO
 MAKER-QUEUE-V1 = INSUFFICIENT_EVIDENCE (60s probe run)
 NO-TRADE-PAPER-V1 / 60S = CONTROL_ONLY PASS
+CARRY-100U-V1 = NOT_ATTRACTIVE
+TSMOM-1D-V1 = REJECTED
+XSREV-7D-V1 = REJECTED / RUINED
+OI-FLOW-29D-V1 = NO_SIGNAL
+RPI-DUAL-BOOK-V1 = NOT_CONFIRMED
+LIQ-CASCADE-V1 = NO-GO / INSUFFICIENT_EVENT_ALIGNMENT
 ```
 
 核心原因：
@@ -113,7 +119,7 @@ Maker 60s E3 探测有 364 个往返、+20.54U，但同一路径买入持有约
 **PASS with caveats**
 
 - `git diff --check`、ruff、compileall、pytest：全绿
-- 70 测试（当前 70）
+- 89 测试（当前 89）
 - 无 Key/账户/下单路径
 - 报告包含 SHA-256、replay digest、feature digest
 - 采集数据被 `.gitignore` 排除；报告中的哈希用于定位本地 capture，不能脱离本地数据独立重建

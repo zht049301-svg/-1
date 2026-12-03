@@ -1,0 +1,67 @@
+{
+  "days": 365,
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "assumptions": {
+        "capital_u": 100.0,
+        "notional_u": 50.0,
+        "fee_bps_per_side": 5.0,
+        "days": 365
+      },
+      "entry_ms": 1764806400000,
+      "exit_ms": 1796313600000,
+      "basis_entry_bps": -4.183187867533578,
+      "basis_exit_bps": -9.587015734320303,
+      "funding_pnl_u": 1.7772485,
+      "basis_pnl_u": 0.02701913933393363,
+      "fees_u": 0.1,
+      "net_pnl_u": 1.7042676393339335,
+      "net_return_on_capital_bps": 170.42676393339337,
+      "annualized_return_pct": 1.7042676393339335,
+      "note": "delta-neutral research: long spot + short perp; 4 fee sides"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "assumptions": {
+        "capital_u": 100.0,
+        "notional_u": 50.0,
+        "fee_bps_per_side": 5.0,
+        "days": 365
+      },
+      "entry_ms": 1764806400000,
+      "exit_ms": 1796313600000,
+      "basis_entry_bps": -3.385473809598416,
+      "basis_exit_bps": -2.4141132776234198,
+      "funding_pnl_u": 1.190834,
+      "basis_pnl_u": -0.004856802659874981,
+      "fees_u": 0.1,
+      "net_pnl_u": 1.0859771973401249,
+      "net_return_on_capital_bps": 108.59771973401249,
+      "annualized_return_pct": 1.0859771973401249,
+      "note": "delta-neutral research: long spot + short perp; 4 fee sides"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "assumptions": {
+        "capital_u": 100.0,
+        "notional_u": 50.0,
+        "fee_bps_per_side": 5.0,
+        "days": 365
+      },
+      "entry_ms": 1764806400000,
+      "exit_ms": 1796313600000,
+      "basis_entry_bps": -6.27308845054686,
+      "basis_exit_bps": -11.690778898145737,
+      "funding_pnl_u": -0.019893499999999984,
+      "basis_pnl_u": 0.027088452237994387,
+      "fees_u": 0.1,
+      "net_pnl_u": -0.0928050477620056,
+      "net_return_on_capital_bps": -9.28050477620056,
+      "annualized_return_pct": -0.09280504776200559,
+      "note": "delta-neutral research: long spot + short perp; 4 fee sides"
+    }
+  ],
+  "status": "OBSERVATION_ONLY",
+  "boundary": "public spot/perp/funding data only; no order, no account"
+}

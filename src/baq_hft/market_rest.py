@@ -9,7 +9,14 @@ import urllib.request
 from dataclasses import dataclass
 
 FAPI_BASE = "https://fapi.binance.com"
-INTERVAL_MS = {"1m": 60_000, "5m": 300_000, "1h": 3_600_000}
+SPOT_BASE = "https://api.binance.com"
+INTERVAL_MS = {
+    "1m": 60_000,
+    "5m": 300_000,
+    "1h": 3_600_000,
+    "8h": 28_800_000,
+    "1d": 86_400_000,
+}
 
 
 @dataclass(frozen=True)
@@ -87,6 +94,59 @@ def fetch_klines(
     return closes
 
 
+def fetch_kline_rows(
+    symbol: str,
+    *,
+    interval: str = "1m",
+    start_ms: int,
+    end_ms: int,
+    base_url: str = FAPI_BASE,
+    timeout: float = 20.0,
+) -> list[tuple[int, float, float, float, float, float, int]]:
+    """Fetch raw OHLCV rows for a bounded public time range."""
+    if interval not in INTERVAL_MS:
+        raise ValueError(f"unsupported interval: {interval}")
+    if end_ms <= start_ms:
+        raise ValueError("end_ms must be greater than start_ms")
+    rows = []
+    cursor = int(start_ms)
+    while cursor < end_ms:
+        query = urllib.parse.urlencode(
+            {
+                "symbol": symbol.upper(),
+                "interval": interval,
+                "startTime": cursor,
+                "endTime": int(end_ms),
+                "limit": 1500,
+            }
+        )
+        request = urllib.request.Request(
+            f"{base_url}/fapi/v1/klines?{query}",
+            headers={"User-Agent": "baq-hft-lab/0.1"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        rows.extend(
+            (
+                int(row[0]),
+                float(row[1]),
+                float(row[2]),
+                float(row[3]),
+                float(row[4]),
+                float(row[5]),
+                int(row[6]),
+            )
+            for row in batch
+        )
+        next_cursor = int(batch[-1][0]) + 1
+        if next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    return rows
+
+
 def fetch_exchange_filters(
     symbol: str,
     *,
@@ -100,3 +160,175 @@ def fetch_exchange_filters(
     with urllib.request.urlopen(request, timeout=timeout) as response:
         payload = json.loads(response.read().decode("utf-8"))
     return parse_exchange_filters(payload, symbol)
+
+
+def fetch_funding_rates(
+    symbol: str,
+    *,
+    start_ms: int,
+    end_ms: int,
+    base_url: str = FAPI_BASE,
+    timeout: float = 20.0,
+) -> list[tuple[int, float]]:
+    if end_ms <= start_ms:
+        raise ValueError("end_ms must be greater than start_ms")
+    events = []
+    cursor = int(start_ms)
+    while cursor < end_ms:
+        query = urllib.parse.urlencode(
+            {
+                "symbol": symbol.upper(),
+                "startTime": cursor,
+                "endTime": int(end_ms),
+                "limit": 1000,
+            }
+        )
+        request = urllib.request.Request(
+            f"{base_url}/fapi/v1/fundingRate?{query}",
+            headers={"User-Agent": "baq-hft-lab/0.1"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        events.extend((int(row["fundingTime"]), float(row["fundingRate"])) for row in batch)
+        next_cursor = int(batch[-1]["fundingTime"]) + 1
+        if next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    return events
+
+
+def fetch_spot_kline_rows(
+    symbol: str,
+    *,
+    interval: str = "8h",
+    start_ms: int,
+    end_ms: int,
+    base_url: str = SPOT_BASE,
+    timeout: float = 20.0,
+) -> list[tuple[int, float, float, float, float, float, int]]:
+    """Fetch public spot OHLCV rows for cash-and-carry research."""
+    if end_ms <= start_ms:
+        raise ValueError("end_ms must be greater than start_ms")
+    rows = []
+    cursor = int(start_ms)
+    while cursor < end_ms:
+        query = urllib.parse.urlencode(
+            {
+                "symbol": symbol.upper(),
+                "interval": interval,
+                "startTime": cursor,
+                "endTime": int(end_ms),
+                "limit": 1000,
+            }
+        )
+        request = urllib.request.Request(
+            f"{base_url}/api/v3/klines?{query}",
+            headers={"User-Agent": "baq-hft-lab/0.1"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        rows.extend(
+            (
+                int(row[0]),
+                float(row[1]),
+                float(row[2]),
+                float(row[3]),
+                float(row[4]),
+                float(row[5]),
+                int(row[6]),
+            )
+            for row in batch
+        )
+        next_cursor = int(batch[-1][0]) + 1
+        if next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    return rows
+
+
+def fetch_open_interest_hist(
+    symbol: str,
+    *,
+    period: str = "5m",
+    start_ms: int,
+    end_ms: int,
+    base_url: str = FAPI_BASE,
+    timeout: float = 20.0,
+) -> list[tuple[int, float]]:
+    if end_ms <= start_ms:
+        raise ValueError("end_ms must be greater than start_ms")
+    rows = []
+    cursor = int(start_ms)
+    while cursor < end_ms:
+        window_end = min(int(end_ms), cursor + 7 * 86_400_000)
+        query = urllib.parse.urlencode(
+            {
+                "symbol": symbol.upper(),
+                "period": period,
+                "startTime": cursor,
+                "endTime": window_end,
+                "limit": 500,
+            }
+        )
+        request = urllib.request.Request(
+            f"{base_url}/futures/data/openInterestHist?{query}",
+            headers={"User-Agent": "baq-hft-lab/0.1"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        rows.extend((int(row["timestamp"]), float(row["sumOpenInterest"])) for row in batch)
+        next_cursor = int(batch[-1]["timestamp"]) + 1
+        if next_cursor > window_end:
+            next_cursor = window_end + 1
+        if next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    return rows
+
+
+def fetch_taker_long_short_ratio(
+    symbol: str,
+    *,
+    period: str = "5m",
+    start_ms: int,
+    end_ms: int,
+    base_url: str = FAPI_BASE,
+    timeout: float = 20.0,
+) -> list[tuple[int, float]]:
+    if end_ms <= start_ms:
+        raise ValueError("end_ms must be greater than start_ms")
+    rows = []
+    cursor = int(start_ms)
+    while cursor < end_ms:
+        window_end = min(int(end_ms), cursor + 7 * 86_400_000)
+        query = urllib.parse.urlencode(
+            {
+                "symbol": symbol.upper(),
+                "period": period,
+                "startTime": cursor,
+                "endTime": window_end,
+                "limit": 500,
+            }
+        )
+        request = urllib.request.Request(
+            f"{base_url}/futures/data/takerlongshortRatio?{query}",
+            headers={"User-Agent": "baq-hft-lab/0.1"},
+        )
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        rows.extend((int(row["timestamp"]), float(row["buySellRatio"])) for row in batch)
+        next_cursor = int(batch[-1]["timestamp"]) + 1
+        if next_cursor > window_end:
+            next_cursor = window_end + 1
+        if next_cursor <= cursor:
+            break
+        cursor = next_cursor
+    return rows

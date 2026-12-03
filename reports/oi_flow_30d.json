@@ -1,0 +1,19 @@
+{
+  "days": 30,
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "error": "HTTP Error 400: "
+    },
+    {
+      "symbol": "ETHUSDT",
+      "error": "HTTP Error 400: "
+    },
+    {
+      "symbol": "SOLUSDT",
+      "error": "HTTP Error 400: "
+    }
+  ],
+  "status": "OBSERVATION_ONLY",
+  "boundary": "public OI/taker/klines; no account, no order"
+}

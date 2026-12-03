@@ -1,0 +1,41 @@
+{
+  "days": 29,
+  "requested_days": 30,
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "samples": 565,
+      "status": "NO_SIGNAL",
+      "oi_ic_1h": 0.04508124680225654,
+      "oi_ic_4h": 0.07874615854952685,
+      "taker_ic_1h": 0.057007224821076063,
+      "taker_ic_4h": 0.10686953472790987,
+      "multiple_testing_threshold": 0.12054240420502578,
+      "max_abs_ic": 0.10686953472790987
+    },
+    {
+      "symbol": "ETHUSDT",
+      "samples": 565,
+      "status": "NO_SIGNAL",
+      "oi_ic_1h": 0.07306610122467337,
+      "oi_ic_4h": 0.06571533313417781,
+      "taker_ic_1h": 0.03122933733773427,
+      "taker_ic_4h": 0.045538328677130535,
+      "multiple_testing_threshold": 0.12054240420502578,
+      "max_abs_ic": 0.07306610122467337
+    },
+    {
+      "symbol": "SOLUSDT",
+      "samples": 565,
+      "status": "NO_SIGNAL",
+      "oi_ic_1h": 0.008522281577072188,
+      "oi_ic_4h": 0.07051595694781083,
+      "taker_ic_1h": 0.04579181949856721,
+      "taker_ic_4h": 0.032261530672056726,
+      "multiple_testing_threshold": 0.12054240420502578,
+      "max_abs_ic": 0.07051595694781083
+    }
+  ],
+  "status": "OBSERVATION_ONLY",
+  "boundary": "public OI/taker/klines; no account, no order"
+}

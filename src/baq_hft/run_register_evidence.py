@@ -28,6 +28,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--execution-sim", default="reports/execution_sim_60s.json")
     parser.add_argument("--paper-60s", default="reports/forward_paper_60s.json")
     parser.add_argument("--maker", default="reports/maker_study_60s.json")
+    parser.add_argument("--tsmom", default="reports/tsmom_1d_v1.json")
+    parser.add_argument("--carry", default="reports/carry_100u_365d.json")
+    parser.add_argument("--liquidation-study", default="reports/liquidation_event_study_300s.json")
+    parser.add_argument("--xsrev", default="reports/xsrev_7d_v1.json")
+    parser.add_argument("--oi", default="reports/oi_flow_29d.json")
+    parser.add_argument("--rpi", default="reports/rpi_compare_60s.json")
+    parser.add_argument("--rpi300", default="reports/rpi_compare_300s.json")
+    parser.add_argument("--rpi-oos", default="reports/rpi_oos_300s.json")
+    parser.add_argument("--liq-verdict", default="docs/LIQ_CASCADE_V1_VERDICT.md")
     args = parser.parse_args(argv)
     registry = ExperimentRegistry(Path(args.registry))
     taker = ExperimentSpec(
@@ -95,8 +104,112 @@ def main(argv: list[str] | None = None) -> int:
         kill_criteria="any fill or missing safety boundary",
         status="CONTROL_ONLY",
     )
+    tsmom = ExperimentSpec(
+        experiment_id="TSMOM-1D-V1",
+        version="1.0.1",
+        hypothesis="fixed 20-day long-only time-series momentum persists out of sample",
+        feature_spec="20 daily closes; next-open entry",
+        label_spec="one-day open-to-open return after 10bps round-trip cost",
+        data_version="BTC/ETH/SOL daily perp klines, 6 years",
+        split_spec="2021-2023 train; 2024-2025 validation; 2026 holdout",
+        cost_model="5bps fee per side",
+        execution_model="1x daily next-open, 50U notional / 100U capital",
+        kill_criteria="holdout net<=0, PF<1.2, or DD>5U",
+        status="FIXED_PREREGISTRATION",
+    )
+    carry = ExperimentSpec(
+        experiment_id="CARRY-100U-V1",
+        version="1.0.1",
+        hypothesis="100U delta-neutral funding/basis carry is economically useful",
+        feature_spec="spot/perp 8h closes and funding events",
+        label_spec="carry return with 4 fee sides",
+        data_version="BTC/ETH/SOL 30/90/365d public data",
+        split_spec="fixed windows; no parameter search",
+        cost_model="5bps per side, 4 sides",
+        execution_model="long spot + short perp, 50U notional",
+        kill_criteria="not attractive after basis/fees/risk",
+        status="OBSERVATION_ONLY",
+    )
+    liquidation = ExperimentSpec(
+        experiment_id="LIQ-CASCADE-V1",
+        version="1.0.1",
+        hypothesis="concentrated liquidations predict 1m/5m/15m state changes",
+        feature_spec="1s liquidation notional/imbalance/symbol breadth",
+        label_spec="post-event close-to-close returns",
+        data_version="public !forceOrder@arr forward capture",
+        split_spec="non-overlapping confirmation sample required",
+        cost_model="20bps research reference; no fills",
+        execution_model="OBSERVATION_ONLY",
+        kill_criteria="unstable sign, CI includes zero, or insufficient independent events",
+        status="EXPLORATORY_DERIVED",
+    )
+    xsrev = ExperimentSpec(
+        experiment_id="XSREV-7D-V1",
+        version="1.0.1",
+        hypothesis="fixed 6-coin 7-day cross-sectional reversal persists",
+        feature_spec="7-day returns over fixed universe",
+        label_spec="next-week open-to-open long worst / short best",
+        data_version="BTC/ETH/BNB/SOL/XRP/DOGE daily perp klines",
+        split_spec="2021-2023 train; 2024-2025 validation; 2026 holdout",
+        cost_model="5bps per side, two legs",
+        execution_model="50U per leg, weekly rebalance",
+        kill_criteria="holdout<=0, PF<1.2, DD>5U, or ruin",
+        status="FIXED_PREREGISTRATION",
+    )
+    oi = ExperimentSpec(
+        experiment_id="OI-FLOW-29D-V1",
+        version="1.0.1",
+        hypothesis="OI change and taker flow predict 1h/4h returns",
+        feature_spec="1h OI change and taker buy/sell ratio",
+        label_spec="future 1h/4h close-to-close bps",
+        data_version="29 days public 5m OI/taker + 1h klines",
+        split_spec="single 29-day window; 12-test family threshold",
+        cost_model="not applied; signal screen only",
+        execution_model="OBSERVATION_ONLY",
+        kill_criteria="all max IC below family-wise threshold",
+        status="OBSERVATION_ONLY",
+    )
+    rpi = ExperimentSpec(
+        experiment_id="RPI-DUAL-BOOK-V1",
+        version="1.0.1",
+        hypothesis="RPI book materially changes top-of-book liquidity or OBI",
+        feature_spec="synchronized normal and RPI top5 books",
+        label_spec="mid/spread/depth/OBI differences",
+        data_version="BTCUSDT 60s synchronized public capture",
+        split_spec="single path; no OOS",
+        cost_model="not applied",
+        execution_model="OBSERVATION_ONLY",
+        kill_criteria="no stable RPI effect across time/events",
+        status="OBSERVATION_ONLY",
+    )
+    rpi300 = ExperimentSpec(
+        experiment_id="RPI-DUAL-BOOK-300S-V1",
+        version="1.0.1",
+        hypothesis="RPI effect persists over a 300s synchronized sample",
+        feature_spec="normal/RPI top5 books with event-age alignment",
+        label_spec="mid/spread/depth/OBI differences",
+        data_version="BTCUSDT 300s synchronized public capture",
+        split_spec="single path; no OOS",
+        cost_model="not applied",
+        execution_model="OBSERVATION_ONLY",
+        kill_criteria="no stable RPI effect after age adjustment",
+        status="OBSERVATION_ONLY",
+    )
     all_registered = True
-    for spec in (taker, maker, paper, latency_sim, paper_60s):
+    for spec in (
+        taker,
+        maker,
+        paper,
+        latency_sim,
+        paper_60s,
+        tsmom,
+        carry,
+        liquidation,
+        xsrev,
+        oi,
+        rpi,
+        rpi300,
+    ):
         registry.register(spec)
         all_registered = all_registered and any(
             item.get("spec", {}).get("experiment_id") == spec.experiment_id
@@ -191,6 +304,114 @@ def main(argv: list[str] | None = None) -> int:
             attempt_count=1,
             failure_reason="single rising path; path buy-hold baseline +173bps dominates probe",
             researcher_decision_log="E3 cannot be promoted without queue calibration and independent periods",
+        )
+    if (
+        Path(args.tsmom).exists()
+        and ("TSMOM-1D-V1", "REJECTED") not in existing
+    ):
+        registry.record_result(
+            "TSMOM-1D-V1",
+            result="REJECTED",
+            artifact_hash=digest(Path(args.tsmom)),
+            attempt_count=1,
+            failure_reason="holdout all negative; PF<1.2; DD>5U",
+            researcher_decision_log="Do not tune lookback after seeing holdout",
+        )
+    if (
+        Path(args.carry).exists()
+        and ("CARRY-100U-V1", "NOT_ATTRACTIVE") not in existing
+    ):
+        registry.record_result(
+            "CARRY-100U-V1",
+            result="NOT_ATTRACTIVE",
+            artifact_hash=digest(Path(args.carry)),
+            attempt_count=1,
+            failure_reason="small annualized carry; SOL negative; risk not compensated",
+            researcher_decision_log="No live or paper promotion at 100U",
+        )
+    if (
+        Path(args.liquidation_study).exists()
+        and ("LIQ-CASCADE-V1", "EXPLORATORY") not in existing
+    ):
+        registry.record_result(
+            "LIQ-CASCADE-V1",
+            result="EXPLORATORY",
+            artifact_hash=digest(Path(args.liquidation_study)),
+            attempt_count=1,
+            failure_reason="overlapping windows and post-selection bias",
+            researcher_decision_log="Collect non-overlapping multi-hour samples before promotion",
+        )
+    if (
+        Path(args.xsrev).exists()
+        and ("XSREV-7D-V1", "REJECTED_RUINED") not in existing
+    ):
+        registry.record_result(
+            "XSREV-7D-V1",
+            result="REJECTED_RUINED",
+            artifact_hash=digest(Path(args.xsrev)),
+            attempt_count=1,
+            failure_reason="full-period ruin; holdout negative; PF<1.2",
+            researcher_decision_log="Do not tune universe or hold period",
+        )
+    if (
+        Path(args.oi).exists()
+        and ("OI-FLOW-29D-V1", "NO_SIGNAL") not in existing
+    ):
+        registry.record_result(
+            "OI-FLOW-29D-V1",
+            result="NO_SIGNAL",
+            artifact_hash=digest(Path(args.oi)),
+            attempt_count=12,
+            failure_reason="all max abs IC below family-wise threshold",
+            researcher_decision_log="Do not use OI/taker as a filter from this window",
+        )
+    if (
+        Path(args.rpi).exists()
+        and ("RPI-DUAL-BOOK-V1", "INCONCLUSIVE") not in existing
+    ):
+        registry.record_result(
+            "RPI-DUAL-BOOK-V1",
+            result="INCONCLUSIVE",
+            artifact_hash=digest(Path(args.rpi)),
+            attempt_count=1,
+            failure_reason="60s only; RPI 500ms vs normal 100ms; no stable OOS effect",
+            researcher_decision_log="Keep separate; require multi-hour synchronized capture",
+        )
+    if (
+        Path(args.rpi300).exists()
+        and ("RPI-DUAL-BOOK-300S-V1", "INCONCLUSIVE") not in existing
+    ):
+        registry.record_result(
+            "RPI-DUAL-BOOK-300S-V1",
+            result="INCONCLUSIVE",
+            artifact_hash=digest(Path(args.rpi300)),
+            attempt_count=1,
+            failure_reason="mid median 0; mean -0.021bps; RPI age median 250ms",
+            researcher_decision_log="Keep observation-only; no strategy promotion",
+        )
+    if (
+        Path(args.rpi_oos).exists()
+        and ("RPI-DUAL-BOOK-300S-V1", "NOT_CONFIRMED") not in existing
+    ):
+        registry.record_result(
+            "RPI-DUAL-BOOK-300S-V1",
+            result="NOT_CONFIRMED",
+            artifact_hash=digest(Path(args.rpi_oos)),
+            attempt_count=2,
+            failure_reason="second 300s sample did not reproduce mid/OBI ICs",
+            researcher_decision_log="Close RPI direction; do not tune",
+        )
+    if (
+        Path(args.liq_verdict).exists()
+        and ("LIQ-CASCADE-V1", "NO-GO") not in existing
+    ):
+        registry.record_result(
+            "LIQ-CASCADE-V1",
+            result="NO-GO",
+            artifact_hash=digest(Path(args.liq_verdict)),
+            attempt_count=6,
+            failure_reason="cost-adjusted horizons non-positive; Kline 418 left alignment incomplete",
+            researcher_decision_log="Close liquidation branch; do not tune thresholds",
         )
     issues = registry.verify()
     print(

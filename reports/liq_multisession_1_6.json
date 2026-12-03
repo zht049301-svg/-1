@@ -1,0 +1,609 @@
+{
+  "experiment_id": "LIQ-CASCADE-V1",
+  "sessions": [
+    "data/liq_session_1",
+    "data/liq_session_2",
+    "data/liq_session_3",
+    "data/liq_session_4",
+    "data/liq_session_5",
+    "data/liq_session_6"
+  ],
+  "quality": [
+    {
+      "capture": "data\\liq_session_1",
+      "raw_lines": 242,
+      "event_count": 240,
+      "symbols": [
+        "1000CHEEMSUSDT",
+        "1000PEPEUSDC",
+        "1000PEPEUSDT",
+        "AKEUSDT",
+        "APEUSDT",
+        "APTUSDT",
+        "ARIAUSDT",
+        "ASTERUSDT",
+        "AVAXUSDT",
+        "BTCUSDC",
+        "BTCUSDT",
+        "BTWUSDT",
+        "CLUSDT",
+        "DOGEUSDT",
+        "ETHUSDC",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "FFUSDT",
+        "FHEUSDT",
+        "FIGHTUSDT",
+        "GIGADEVUSDT",
+        "GIGGLEUSDT",
+        "JCTUSDT",
+        "JSTUSDT",
+        "LABUSDT",
+        "LITUSDT",
+        "MEMEUSDT",
+        "MUUSDT",
+        "NEARUSDT",
+        "PORTALUSDT",
+        "QNTUSDT",
+        "RIVERUSDT",
+        "SEIUSDT",
+        "SKLUSDT",
+        "SNDKUSDT",
+        "SOLUSDT",
+        "STRKUSDT",
+        "SUIUSDT",
+        "SXTUSDT",
+        "TAOUSDT",
+        "TRIAUSDT",
+        "TRUMPUSDT",
+        "WIFUSDT",
+        "WUSDT",
+        "XAUTUSDT",
+        "XRPUSDT",
+        "ZECUSDT",
+        "ZHONGJIUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 2
+    },
+    {
+      "capture": "data\\liq_session_2",
+      "raw_lines": 80,
+      "event_count": 80,
+      "symbols": [
+        "AIAUSDT",
+        "ALGOUSDT",
+        "ASTERUSDT",
+        "BLESSUSDT",
+        "BTCUSDC",
+        "BTCUSDT",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "FIGHTUSDT",
+        "JCTUSDT",
+        "LISTAUSDT",
+        "MEMEUSDT",
+        "PIEVERSEUSDT",
+        "SNXXUSDT",
+        "STRKUSDT",
+        "TRUMPUSDT",
+        "XMRUSDT",
+        "ZECUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 0
+    },
+    {
+      "capture": "data\\liq_session_3",
+      "raw_lines": 136,
+      "event_count": 135,
+      "symbols": [
+        "AAVEUSDT",
+        "AKEUSDT",
+        "BNBUSDC",
+        "BNBUSDT",
+        "BTCUSDC",
+        "BTCUSDT",
+        "BTWUSDT",
+        "DOTUSDT",
+        "ENAUSDT",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "FIGHTUSDT",
+        "INITUSDT",
+        "JSTUSDT",
+        "JUPUSDT",
+        "MEMEUSDT",
+        "MINIMAXUSDT",
+        "MORPHOUSDT",
+        "MRVLUSDT",
+        "MUUSDT",
+        "PENGUUSDT",
+        "RIVERUSDT",
+        "SANDUSDT",
+        "SENTUSDT",
+        "SIRENUSDT",
+        "SKHYNIXUSDT",
+        "SNDKUSDT",
+        "SNXXUSDT",
+        "SOLUSDC",
+        "SOLUSDT",
+        "SOXLUSDT",
+        "STRKUSDT",
+        "TAOUSDT",
+        "TRUMPUSDT",
+        "XAUUSDT",
+        "XRPUSDT",
+        "ZECUSDC",
+        "ZECUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 1
+    },
+    {
+      "capture": "data\\liq_session_4",
+      "raw_lines": 251,
+      "event_count": 248,
+      "symbols": [
+        "1000BONKUSDT",
+        "1000LUNCUSDT",
+        "1000PEPEUSDT",
+        "AGTUSDT",
+        "AIAUSDT",
+        "ALCHUSDT",
+        "ALGOUSDT",
+        "ANTUSDT",
+        "APEUSDT",
+        "ARBUSDT",
+        "BCHUSDT",
+        "BNBUSDC",
+        "BNBUSDT",
+        "BTCUSDC",
+        "BTCUSDT",
+        "EGLDUSDT",
+        "ENAUSDT",
+        "ETHUSDC",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "FUSDT",
+        "HYPEUSDC",
+        "HYPEUSDT",
+        "INITUSDT",
+        "INTCUSDT",
+        "JUPUSDT",
+        "KORUUSDT",
+        "MEMEUSDT",
+        "MONUSDT",
+        "MUUUSDT",
+        "NEARUSDT",
+        "NEIROUSDT",
+        "ONUSDT",
+        "PARTIUSDT",
+        "PENGUUSDT",
+        "PIPPINUSDT",
+        "PUMPUSDT",
+        "RIVERUSDT",
+        "SKHYNIXUSDT",
+        "SKHYUSDT",
+        "SNDKUSDT",
+        "SNXXUSDT",
+        "SOLUSDC",
+        "SOLUSDT",
+        "SOXLUSDT",
+        "SPYUSDT",
+        "STRKUSDT",
+        "SUIUSDT",
+        "TRUMPUSDT",
+        "UAIUSDT",
+        "UNIUSDT",
+        "USUALUSDT",
+        "XRPUSDC",
+        "XRPUSDT",
+        "ZECUSDC",
+        "ZECUSDT",
+        "ZKUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 3
+    },
+    {
+      "capture": "data\\liq_session_5",
+      "raw_lines": 91,
+      "event_count": 90,
+      "symbols": [
+        "ALGOUSDT",
+        "BLESSUSDT",
+        "BRETTUSDT",
+        "BTCUSDC",
+        "BTCUSDT",
+        "BTWUSDT",
+        "CYPHUSDT",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "HUSDT",
+        "MEMEUSDT",
+        "MMTUSDT",
+        "NEARUSDT",
+        "PENGUUSDT",
+        "RIVERUSDT",
+        "SNXXUSDT",
+        "SOLUSDT",
+        "STRKUSDT",
+        "TAOUSDT",
+        "TRIAUSDT",
+        "ZECUSDT",
+        "ZROUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 1
+    },
+    {
+      "capture": "data\\liq_session_6",
+      "raw_lines": 161,
+      "event_count": 161,
+      "symbols": [
+        "1000PEPEUSDT",
+        "AKEUSDT",
+        "APEUSDT",
+        "ASTERUSDT",
+        "BILLUSDT",
+        "BNBUSDT",
+        "BTCUSDT",
+        "CKBUSDT",
+        "ETHUSDC",
+        "ETHUSDT",
+        "EVAAUSDT",
+        "FIGHTUSDT",
+        "FILUSDC",
+        "HYPEUSDT",
+        "ICPUSDT",
+        "IDOLUSDT",
+        "KAITOUSDC",
+        "KAITOUSDT",
+        "KORUUSDT",
+        "MEMEUSDT",
+        "MINIMAXUSDT",
+        "MMTUSDT",
+        "NEARUSDT",
+        "OPUSDT",
+        "RIVERUSDT",
+        "SKHYNIXUSDT",
+        "SKHYUSDT",
+        "SNDKUSDT",
+        "SOLUSDC",
+        "SOLUSDT",
+        "SOPHUSDT",
+        "SSVUSDT",
+        "STRKUSDT",
+        "SUIUSDT",
+        "TRUMPUSDT",
+        "WLDUSDT",
+        "XMRUSDT",
+        "XRPUSDT",
+        "ZECUSDC",
+        "ZECUSDT"
+      ],
+      "status": "PASS",
+      "issues": [],
+      "limitation": "1s snapshot stream; not a complete per-fill liquidation ledger",
+      "um_only": true,
+      "cm_skipped": 0
+    }
+  ],
+  "selected_windows": [
+    {
+      "window": {
+        "window_start_ms": 1796333121000,
+        "count": 2,
+        "buy_notional": 23820.4753388,
+        "sell_notional": 0,
+        "total_notional": 23820.4753388,
+        "imbalance": 1.0,
+        "symbols": [
+          "1000PEPEUSDT",
+          "BTCUSDT"
+        ]
+      },
+      "session": "liq_session_1"
+    },
+    {
+      "window": {
+        "window_start_ms": 1796335226000,
+        "count": 1,
+        "buy_notional": 25367.0872,
+        "sell_notional": 0,
+        "total_notional": 25367.0872,
+        "imbalance": 1.0,
+        "symbols": [
+          "ETHUSDT"
+        ]
+      },
+      "session": "liq_session_2"
+    },
+    {
+      "window": {
+        "window_start_ms": 1796336163000,
+        "count": 3,
+        "buy_notional": 116117.88991,
+        "sell_notional": 2606.7876874,
+        "total_notional": 118724.6775974,
+        "imbalance": 0.9560868432721338,
+        "symbols": [
+          "BTCUSDT",
+          "INITUSDT",
+          "XAUUSDT"
+        ]
+      },
+      "session": "liq_session_3"
+    },
+    {
+      "window": {
+        "window_start_ms": 1796337125000,
+        "count": 2,
+        "buy_notional": 0,
+        "sell_notional": 24233.234,
+        "total_notional": 24233.234,
+        "imbalance": -1.0,
+        "symbols": [
+          "BTCUSDT"
+        ]
+      },
+      "session": "liq_session_4"
+    },
+    {
+      "window": {
+        "window_start_ms": 1796338275000,
+        "count": 1,
+        "buy_notional": 0,
+        "sell_notional": 132828.3522,
+        "total_notional": 132828.3522,
+        "imbalance": -1.0,
+        "symbols": [
+          "ETHUSDT"
+        ]
+      },
+      "session": "liq_session_6"
+    }
+  ],
+  "results": [
+    {
+      "session": "liq_session_1",
+      "window": {
+        "window_start_ms": 1796333121000,
+        "count": 2,
+        "buy_notional": 23820.4753388,
+        "sell_notional": 0,
+        "total_notional": 23820.4753388,
+        "imbalance": 1.0,
+        "symbols": [
+          "1000PEPEUSDT",
+          "BTCUSDT"
+        ]
+      },
+      "window_start_ms": 1796333121000,
+      "symbol": "BTCUSDT",
+      "side": "BUY",
+      "entry_close": 54237.4,
+      "pre_5m_bps": 83.71895863506396,
+      "post_1m_bps": 22.06964198136374,
+      "post_5m_bps": -24.503386961765017,
+      "post_15m_bps": -124.58193054976863
+    },
+    {
+      "session": "liq_session_6",
+      "window": {
+        "window_start_ms": 1796338275000,
+        "count": 1,
+        "buy_notional": 0,
+        "sell_notional": 132828.3522,
+        "total_notional": 132828.3522,
+        "imbalance": -1.0,
+        "symbols": [
+          "ETHUSDT"
+        ]
+      },
+      "window_start_ms": 1796338275000,
+      "symbol": "ETHUSDT",
+      "side": "SELL",
+      "entry_close": 1637.41,
+      "pre_5m_bps": -12.199510799616453,
+      "post_1m_bps": -7.756151483134799,
+      "post_5m_bps": -41.040423595800625,
+      "post_15m_bps": null
+    }
+  ],
+  "summary": {
+    "events": 2,
+    "by_side": {
+      "BUY": {
+        "post_1m": {
+          "count": 1,
+          "mean_bps": 22.06964198136374,
+          "median_bps": 22.06964198136374,
+          "positive_share": 1.0
+        },
+        "post_5m": {
+          "count": 1,
+          "mean_bps": -24.503386961765017,
+          "median_bps": -24.503386961765017,
+          "positive_share": 0.0
+        },
+        "post_15m": {
+          "count": 1,
+          "mean_bps": -124.58193054976863,
+          "median_bps": -124.58193054976863,
+          "positive_share": 0.0
+        }
+      },
+      "SELL": {
+        "post_1m": {
+          "count": 1,
+          "mean_bps": -7.756151483134799,
+          "median_bps": -7.756151483134799,
+          "positive_share": 0.0
+        },
+        "post_5m": {
+          "count": 1,
+          "mean_bps": -41.040423595800625,
+          "median_bps": -41.040423595800625,
+          "positive_share": 0.0
+        },
+        "post_15m": {
+          "count": 0
+        }
+      }
+    },
+    "status": "OBSERVATION_ONLY",
+    "note": "1m close observation; not executable fills and not a strategy verdict"
+  },
+  "by_session": {
+    "liq_session_1": {
+      "events": 1,
+      "by_side": {
+        "BUY": {
+          "post_1m": {
+            "count": 1,
+            "mean_bps": 22.06964198136374,
+            "median_bps": 22.06964198136374,
+            "positive_share": 1.0
+          },
+          "post_5m": {
+            "count": 1,
+            "mean_bps": -24.503386961765017,
+            "median_bps": -24.503386961765017,
+            "positive_share": 0.0
+          },
+          "post_15m": {
+            "count": 1,
+            "mean_bps": -124.58193054976863,
+            "median_bps": -124.58193054976863,
+            "positive_share": 0.0
+          }
+        },
+        "SELL": {
+          "post_1m": {
+            "count": 0
+          },
+          "post_5m": {
+            "count": 0
+          },
+          "post_15m": {
+            "count": 0
+          }
+        }
+      },
+      "status": "OBSERVATION_ONLY",
+      "note": "1m close observation; not executable fills and not a strategy verdict"
+    },
+    "liq_session_6": {
+      "events": 1,
+      "by_side": {
+        "BUY": {
+          "post_1m": {
+            "count": 0
+          },
+          "post_5m": {
+            "count": 0
+          },
+          "post_15m": {
+            "count": 0
+          }
+        },
+        "SELL": {
+          "post_1m": {
+            "count": 1,
+            "mean_bps": -7.756151483134799,
+            "median_bps": -7.756151483134799,
+            "positive_share": 0.0
+          },
+          "post_5m": {
+            "count": 1,
+            "mean_bps": -41.040423595800625,
+            "median_bps": -41.040423595800625,
+            "positive_share": 0.0
+          },
+          "post_15m": {
+            "count": 0
+          }
+        }
+      },
+      "status": "OBSERVATION_ONLY",
+      "note": "1m close observation; not executable fills and not a strategy verdict"
+    }
+  },
+  "cost_bps": 20.0,
+  "cost_adjusted": {
+    "BUY": {
+      "post_1m_bps": {
+        "count": 1,
+        "mean_net_bps": 2.0696419813637412,
+        "positive_share": 1.0
+      },
+      "post_5m_bps": {
+        "count": 1,
+        "mean_net_bps": -44.50338696176502,
+        "positive_share": 0.0
+      },
+      "post_15m_bps": {
+        "count": 1,
+        "mean_net_bps": -144.58193054976863,
+        "positive_share": 0.0
+      }
+    },
+    "SELL": {
+      "post_1m_bps": {
+        "count": 1,
+        "mean_net_bps": -27.7561514831348,
+        "positive_share": 0.0
+      },
+      "post_5m_bps": {
+        "count": 1,
+        "mean_net_bps": -61.040423595800625,
+        "positive_share": 0.0
+      },
+      "post_15m_bps": {
+        "count": 0,
+        "mean_net_bps": null,
+        "positive_share": null
+      }
+    }
+  },
+  "errors": [
+    {
+      "session": "liq_session_2",
+      "window_start_ms": 1796335226000,
+      "symbol": "ETHUSDT",
+      "error": "HTTP Error 418: I'm a teapot"
+    },
+    {
+      "session": "liq_session_3",
+      "window_start_ms": 1796336163000,
+      "symbol": "BTCUSDT",
+      "error": "HTTP Error 418: I'm a teapot"
+    },
+    {
+      "session": "liq_session_4",
+      "window_start_ms": 1796337125000,
+      "symbol": "BTCUSDT",
+      "error": "HTTP Error 418: I'm a teapot"
+    }
+  ],
+  "selection_rule": "chronological, non-overlapping, >=15m separation",
+  "status": "OBSERVATION_ONLY",
+  "boundary": "public data only; no order, no account"
+}

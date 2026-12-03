@@ -76,6 +76,29 @@ class AggTrade:
     schema_version: str = SCHEMA_VERSION
 
 
+@dataclass(frozen=True)
+class LiquidationOrder:
+    symbol: str
+    side: str
+    order_type: str
+    time_in_force: str
+    qty: float
+    price: float
+    average_price: float
+    status: str
+    last_filled_qty: float
+    accumulated_qty: float
+    trade_time: int
+    E: int
+    ps: str | None = None
+    st: int | None = None
+    recv_wall_ns: int | None = None
+    recv_mono_ns: int | None = None
+    connection_id: str | None = None
+    stream_type: str | None = None
+    schema_version: str = SCHEMA_VERSION
+
+
 def parse_diff_depth(
     payload: dict,
     *,
@@ -132,6 +155,51 @@ def parse_agg_trade(
         f=int(payload["f"]),
         l=last_id,
         m=bool(payload["m"]),
+        recv_wall_ns=recv_wall_ns,
+        recv_mono_ns=recv_mono_ns,
+        connection_id=connection_id,
+        stream_type=stream_type,
+    )
+
+
+def parse_liquidation(
+    payload: dict,
+    *,
+    recv_wall_ns: int | None = None,
+    recv_mono_ns: int | None = None,
+    connection_id: str | None = None,
+    stream_type: str | None = None,
+) -> LiquidationOrder:
+    """Parse the nested ``o`` object of Binance's forceOrder stream."""
+    body = payload.get("data", payload)
+    order = body.get("o")
+    if not isinstance(order, dict):
+        raise ValueError("missing forceOrder.o object")
+    required = ("s", "S", "o", "f", "q", "p", "ap", "X", "l", "z", "T")
+    missing = [key for key in required if key not in order]
+    if missing:
+        raise ValueError(f"missing liquidation fields: {missing}")
+    return LiquidationOrder(
+        symbol=str(order["s"]),
+        side=str(order["S"]),
+        order_type=str(order["o"]),
+        time_in_force=str(order["f"]),
+        qty=float(order["q"]),
+        price=float(order["p"]),
+        average_price=float(order["ap"]),
+        status=str(order["X"]),
+        last_filled_qty=float(order["l"]),
+        accumulated_qty=float(order["z"]),
+        trade_time=int(order["T"]),
+        E=int(body["E"]) if body.get("E") is not None else int(order["T"]),
+        ps=str(body["ps"]) if body.get("ps") is not None else order.get("ps"),
+        st=(
+            int(body["st"])
+            if body.get("st") is not None
+            else int(order["st"])
+            if order.get("st") is not None
+            else None
+        ),
         recv_wall_ns=recv_wall_ns,
         recv_mono_ns=recv_mono_ns,
         connection_id=connection_id,

@@ -1,0 +1,55 @@
+{
+  "events": 90,
+  "windows": 68,
+  "buy_notional": 126877.67178830001,
+  "sell_notional": 380207.69087324,
+  "total_notional": 507085.36266154004,
+  "max_window_notional": 131458.54785,
+  "top_symbols": [
+    [
+      "BTCUSDT",
+      266373.03902
+    ],
+    [
+      "ETHUSDT",
+      130611.01546999998
+    ],
+    [
+      "ZECUSDT",
+      67351.53156999999
+    ],
+    [
+      "NEARUSDT",
+      22274.7988
+    ],
+    [
+      "RIVERUSDT",
+      6658.4129955
+    ],
+    [
+      "ALGOUSDT",
+      4898.0979303
+    ],
+    [
+      "SOLUSDT",
+      2585.7416000000003
+    ],
+    [
+      "ZROUSDT",
+      1901.69747506
+    ],
+    [
+      "STRKUSDT",
+      1810.99468648
+    ],
+    [
+      "BTWUSDT",
+      911.2008978
+    ]
+  ],
+  "capture": "data\\liq_session_5",
+  "trades": 0,
+  "net_u": 0.0,
+  "mode": "OBSERVATION_ONLY",
+  "boundary": "public liquidation data only; no account, no key, no order"
+}

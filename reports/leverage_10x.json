@@ -1,0 +1,68 @@
+{
+  "mode": "RESEARCH_ONLY",
+  "cost_bps": 20.0194,
+  "sigma_5s_bps": 2.4547,
+  "cases": [
+    {
+      "equity_u": 50.0,
+      "leverage": 5.0,
+      "notional_u": 250.0,
+      "roundtrip_cost_bps": 20.0194,
+      "sigma_h_bps": 2.4547,
+      "maintenance_margin_rate": 0.004,
+      "max_notional": 250.0,
+      "margin_required": 50.0,
+      "roundtrip_cost_u": 0.5004850000000001,
+      "cost_pct_equity": 0.010009700000000002,
+      "sigma_move_u": 0.0613675,
+      "cost_to_sigma": 8.155538354992464,
+      "liquidation_buffer_pct": 0.196
+    },
+    {
+      "equity_u": 50.0,
+      "leverage": 10.0,
+      "notional_u": 500.0,
+      "roundtrip_cost_bps": 20.0194,
+      "sigma_h_bps": 2.4547,
+      "maintenance_margin_rate": 0.004,
+      "max_notional": 500.0,
+      "margin_required": 50.0,
+      "roundtrip_cost_u": 1.0009700000000001,
+      "cost_pct_equity": 0.020019400000000003,
+      "sigma_move_u": 0.122735,
+      "cost_to_sigma": 8.155538354992464,
+      "liquidation_buffer_pct": 0.096
+    },
+    {
+      "equity_u": 100.0,
+      "leverage": 5.0,
+      "notional_u": 500.0,
+      "roundtrip_cost_bps": 20.0194,
+      "sigma_h_bps": 2.4547,
+      "maintenance_margin_rate": 0.004,
+      "max_notional": 500.0,
+      "margin_required": 100.0,
+      "roundtrip_cost_u": 1.0009700000000001,
+      "cost_pct_equity": 0.010009700000000002,
+      "sigma_move_u": 0.122735,
+      "cost_to_sigma": 8.155538354992464,
+      "liquidation_buffer_pct": 0.196
+    },
+    {
+      "equity_u": 100.0,
+      "leverage": 10.0,
+      "notional_u": 1000.0,
+      "roundtrip_cost_bps": 20.0194,
+      "sigma_h_bps": 2.4547,
+      "maintenance_margin_rate": 0.004,
+      "max_notional": 1000.0,
+      "margin_required": 100.0,
+      "roundtrip_cost_u": 2.0019400000000003,
+      "cost_pct_equity": 0.020019400000000003,
+      "sigma_move_u": 0.24547,
+      "cost_to_sigma": 8.155538354992464,
+      "liquidation_buffer_pct": 0.096
+    }
+  ],
+  "conclusion": "Leverage changes margin and liquidation distance, not the required 20bps gross edge. Full-notional 10x round-trip cost is 2% of equity."
+}

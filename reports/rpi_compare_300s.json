@@ -1,0 +1,97 @@
+{
+  "capture": "data\\capture_dual_book_300s",
+  "symbol": "BTCUSDT",
+  "summary": {
+    "samples": 2928,
+    "mid_diff_bps": {
+      "mean": -0.020959788046109432,
+      "median": 0.0,
+      "min": -6.229771214047997,
+      "max": 8.510532023517925
+    },
+    "normal_spread_bps": {
+      "mean": 0.019541600356011667,
+      "median": 0.01919413427368355,
+      "min": 0.019164338999108046,
+      "max": 0.21131962381236827
+    },
+    "rpi_spread_bps": {
+      "mean": 0.02042629299571197,
+      "median": 0.019194576380218608,
+      "min": 0.019164302270595117,
+      "max": 0.19199606792052898
+    },
+    "normal_depth_usd": {
+      "mean": 307517.75904641394,
+      "median": 268921.57385,
+      "min": 85528.4697,
+      "max": 2723199.5812
+    },
+    "rpi_depth_usd": {
+      "mean": 312467.94963306014,
+      "median": 268211.7248,
+      "min": 42105.4281,
+      "max": 2698506.4518
+    },
+    "normal_obi": {
+      "mean": -0.01103356091423976,
+      "median": -0.022731506551785248,
+      "min": -0.9991942388074233,
+      "max": 0.9983503153808347
+    },
+    "rpi_obi": {
+      "mean": -0.013054082248873042,
+      "median": -0.016056196688405366,
+      "min": -0.9988991192953866,
+      "max": 0.9983840016159647
+    },
+    "rpi_age_ms": {
+      "mean": 249.77732240437157,
+      "median": 250.0,
+      "min": 0.0,
+      "max": 502.0
+    },
+    "status": "OBSERVATION_ONLY"
+  },
+  "predictive": {
+    "horizons": {
+      "1s": {
+        "samples": 2918,
+        "ics": {
+          "mid_diff_bps": -0.06797319988818848,
+          "rpi_obi": 0.03765316620740246,
+          "rpi_age_ms": -0.0032291556641493102
+        },
+        "max_abs_ic": 0.06797319988818848,
+        "family_wise_threshold": 0.05133279352340414,
+        "status": "EXPLORATORY_SIGNAL"
+      },
+      "5s": {
+        "samples": 2878,
+        "ics": {
+          "mid_diff_bps": -0.09195308663612657,
+          "rpi_obi": 0.036233256486112475,
+          "rpi_age_ms": 0.004703761737386159
+        },
+        "max_abs_ic": 0.09195308663612657,
+        "family_wise_threshold": 0.0516882880308506,
+        "status": "EXPLORATORY_SIGNAL"
+      },
+      "30s": {
+        "samples": 2633,
+        "ics": {
+          "mid_diff_bps": -0.04207588005225203,
+          "rpi_obi": -0.06379285129740085,
+          "rpi_age_ms": -0.0003982020697046345
+        },
+        "max_abs_ic": 0.06379285129740085,
+        "family_wise_threshold": 0.05403959846341071,
+        "status": "EXPLORATORY_SIGNAL"
+      }
+    },
+    "status": "EXPLORATORY_SIGNAL",
+    "note": "future normal mid returns are labels; no fills or costs"
+  },
+  "errors": [],
+  "boundary": "normal/RPI books separate; no order, no key"
+}

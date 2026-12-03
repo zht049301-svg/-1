@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "horizon": "1s",
+      "feature": "mid_diff_bps",
+      "first_ic": -0.06797319988818848,
+      "second_ic": -0.011101733199843922,
+      "same_sign": true,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "1s",
+      "feature": "rpi_age_ms",
+      "first_ic": -0.0032291556641493102,
+      "second_ic": 0.0037584674980725968,
+      "same_sign": false,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "1s",
+      "feature": "rpi_obi",
+      "first_ic": 0.03765316620740246,
+      "second_ic": 0.0022526210345537893,
+      "same_sign": true,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "30s",
+      "feature": "mid_diff_bps",
+      "first_ic": -0.04207588005225203,
+      "second_ic": 0.03723650128564436,
+      "same_sign": false,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "30s",
+      "feature": "rpi_age_ms",
+      "first_ic": -0.0003982020697046345,
+      "second_ic": -0.0003802704027240652,
+      "same_sign": true,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "30s",
+      "feature": "rpi_obi",
+      "first_ic": -0.06379285129740085,
+      "second_ic": -0.031192535419089232,
+      "same_sign": true,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "5s",
+      "feature": "mid_diff_bps",
+      "first_ic": -0.09195308663612657,
+      "second_ic": 0.030224746355455464,
+      "same_sign": false,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "5s",
+      "feature": "rpi_age_ms",
+      "first_ic": 0.004703761737386159,
+      "second_ic": -0.007064067253251171,
+      "same_sign": false,
+      "both_above_threshold": false,
+      "confirmed": false
+    },
+    {
+      "horizon": "5s",
+      "feature": "rpi_obi",
+      "first_ic": 0.036233256486112475,
+      "second_ic": 0.017753633750747833,
+      "same_sign": true,
+      "both_above_threshold": false,
+      "confirmed": false
+    }
+  ],
+  "confirmed": [],
+  "status": "NOT_CONFIRMED",
+  "boundary": "IC confirmation only; not a net-return or live-trading test"
+}

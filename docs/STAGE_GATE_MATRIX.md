@@ -15,6 +15,7 @@
 | P7 | E2 stress | 6 ASSUMED scenarios + 50U account check | PASS_ASSUMPTION |
 | P7.5 | E3 Maker probe | 60s queue probe; +20.54U vs +173.1bps path baseline | INSUFFICIENT_EVIDENCE |
 | P8 | E4 Paper control | 570 decisions, 0 trades, zero order path | PASS_CONTROL |
+| P9 | liquidation observation | 300s `!forceOrder@arr`, 106 events; 5m exploratory study, post-selection warning | EXPLORATORY |
 | 最终 | strategy | Taker NO-GO; Maker not run; no strategy PASS | NO-GO |
 
 ## Hard boundaries

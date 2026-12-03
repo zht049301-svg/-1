@@ -1,0 +1,31 @@
+{
+  "events": 4,
+  "windows": 4,
+  "buy_notional": 499.27161,
+  "sell_notional": 972.7949447999999,
+  "total_notional": 1472.0665548,
+  "max_window_notional": 972.7949447999999,
+  "top_symbols": [
+    [
+      "EVAAUSDT",
+      972.7949447999999
+    ],
+    [
+      "BTCUSDT",
+      260.1144
+    ],
+    [
+      "ZECUSDT",
+      212.67308
+    ],
+    [
+      "STRKUSDT",
+      26.48413
+    ]
+  ],
+  "capture": "data\\liquidations_60s",
+  "trades": 0,
+  "net_u": 0.0,
+  "mode": "OBSERVATION_ONLY",
+  "boundary": "public liquidation data only; no account, no key, no order"
+}

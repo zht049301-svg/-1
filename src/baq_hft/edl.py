@@ -16,7 +16,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from baq_hft.events import AggTrade, DiffDepth
+from baq_hft.events import AggTrade, DiffDepth, LiquidationOrder
+
+
+def liquidation_events_dir(capture: str | Path) -> Path:
+    base = Path(capture)
+    preferred = base / "events_um"
+    return preferred if preferred.exists() else base / "events"
 
 
 class JsonlSink:
@@ -93,6 +99,30 @@ def _trade_row(trade: AggTrade) -> dict:
         "connection_id": trade.connection_id,
         "stream_type": trade.stream_type,
         "schema_version": trade.schema_version,
+    }
+
+
+def _liquidation_row(order: LiquidationOrder) -> dict:
+    return {
+        "symbol": order.symbol,
+        "side": order.side,
+        "order_type": order.order_type,
+        "time_in_force": order.time_in_force,
+        "qty": order.qty,
+        "price": order.price,
+        "average_price": order.average_price,
+        "status": order.status,
+        "last_filled_qty": order.last_filled_qty,
+        "accumulated_qty": order.accumulated_qty,
+        "trade_time": order.trade_time,
+        "E": order.E,
+        "ps": order.ps,
+        "st": order.st,
+        "recv_wall_ns": order.recv_wall_ns,
+        "recv_mono_ns": order.recv_mono_ns,
+        "connection_id": order.connection_id,
+        "stream_type": order.stream_type,
+        "schema_version": order.schema_version,
     }
 
 
@@ -240,6 +270,86 @@ class ParquetEventStore:
             )
             for _, row in frame.iterrows()
         ]
+
+    def write_liquidations(self, orders: list[LiquidationOrder]) -> list[Path]:
+        paths = []
+        by_partition: dict[tuple[str, str], list[LiquidationOrder]] = {}
+        for order in orders:
+            day = datetime.fromtimestamp(order.E / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
+            by_partition.setdefault((order.symbol, day), []).append(order)
+        for (symbol, day), values in by_partition.items():
+            directory = self.root / f"symbol={symbol}" / f"date={day}"
+            directory.mkdir(parents=True, exist_ok=True)
+            path = directory / "liquidations.parquet"
+            frame = pd.DataFrame([_liquidation_row(order) for order in values])
+            if path.exists():
+                old = pd.read_parquet(path, engine="fastparquet")
+                frame = pd.concat([old, frame], ignore_index=True)
+            frame = frame.drop_duplicates(
+                subset=["E", "symbol", "side", "trade_time", "st"], keep="last"
+            )
+            frame = frame.sort_values(["E", "trade_time"], kind="stable").reset_index(drop=True)
+            _atomic_parquet(frame, path)
+            paths.append(path)
+        return paths
+
+    def read_liquidations(
+        self,
+        symbol: str | None = None,
+        *,
+        um_only: bool = False,
+    ) -> list[LiquidationOrder]:
+        pattern = "symbol=*/*/liquidations.parquet"
+        frames = []
+        for path in sorted(self.root.glob(pattern)):
+            if symbol and f"symbol={symbol}" not in str(path):
+                continue
+            frames.append(pd.read_parquet(path, engine="fastparquet"))
+        if not frames:
+            return []
+        frame = pd.concat(frames, ignore_index=True).sort_values(["E", "trade_time"])
+        orders = [
+            LiquidationOrder(
+                symbol=str(row["symbol"]),
+                side=str(row["side"]),
+                order_type=str(row["order_type"]),
+                time_in_force=str(row["time_in_force"]),
+                qty=float(row["qty"]),
+                price=float(row["price"]),
+                average_price=float(row["average_price"]),
+                status=str(row["status"]),
+                last_filled_qty=float(row["last_filled_qty"]),
+                accumulated_qty=float(row["accumulated_qty"]),
+                trade_time=int(row["trade_time"]),
+                E=int(row["E"]),
+                ps=str(row["ps"]) if pd.notna(row["ps"]) else None,
+                st=int(row["st"]) if pd.notna(row["st"]) else None,
+                recv_wall_ns=(
+                    int(row["recv_wall_ns"])
+                    if pd.notna(row["recv_wall_ns"])
+                    else None
+                ),
+                recv_mono_ns=(
+                    int(row["recv_mono_ns"])
+                    if pd.notna(row["recv_mono_ns"])
+                    else None
+                ),
+                connection_id=(
+                    str(row["connection_id"])
+                    if pd.notna(row["connection_id"])
+                    else None
+                ),
+                stream_type=(
+                    str(row["stream_type"])
+                    if pd.notna(row["stream_type"])
+                    else None
+                ),
+            )
+            for _, row in frame.iterrows()
+        ]
+        if um_only:
+            return [order for order in orders if order.st == 1]
+        return orders
 
     def recover(self) -> dict:
         """Recover safe temporary partitions and rebuild the manifest.
