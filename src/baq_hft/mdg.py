@@ -1,6 +1,15 @@
-"""Market data gateway: endpoint builders (network layer comes in P1)."""
+"""Market data gateway: endpoint builders and public WebSocket collection."""
 
 from __future__ import annotations
+
+import asyncio
+import json
+import time
+from typing import Callable, Iterable
+
+from websockets.asyncio.client import connect
+
+from baq_hft.events import RawEvent
 
 PUBLIC_BASE = "wss://fstream.binance.com/public"
 MARKET_BASE = "wss://fstream.binance.com/market"
@@ -16,3 +25,60 @@ def build_url(category: str, streams: list[str]) -> str:
         raise ValueError("streams must not be empty")
     base = PUBLIC_BASE if category == "public" else MARKET_BASE
     return f"{base}/stream?streams={'/'.join(streams)}"
+
+
+def split_streams(streams: Iterable[str]) -> dict[str, list[str]]:
+    groups: dict[str, list[str]] = {"public": [], "market": []}
+    for stream in streams:
+        groups[classify_stream(stream)].append(stream)
+    return {key: value for key, value in groups.items() if value}
+
+
+async def _collect_group(
+    category: str,
+    streams: list[str],
+    sink: Callable[[RawEvent], None],
+    seconds: float,
+    connector=connect,
+) -> int:
+    count = 0
+    deadline = asyncio.get_running_loop().time() + seconds
+    async with connector(build_url(category, streams)) as websocket:
+        while True:
+            remaining = deadline - asyncio.get_running_loop().time()
+            if remaining <= 0:
+                break
+            try:
+                raw = await asyncio.wait_for(websocket.recv(), remaining)
+            except asyncio.TimeoutError:
+                break
+            payload = json.loads(raw)
+            stream = str(payload.get("stream", streams[0]))
+            sink(
+                RawEvent(
+                    connection_id=category,
+                    stream_type=stream,
+                    recv_wall_ns=time.time_ns(),
+                    recv_mono_ns=time.perf_counter_ns(),
+                    payload=payload,
+                )
+            )
+            count += 1
+    return count
+
+
+async def collect(
+    streams: Iterable[str],
+    sink: Callable[[RawEvent], None],
+    seconds: float,
+    connector=connect,
+) -> int:
+    groups = split_streams(streams)
+    tasks = [
+        asyncio.create_task(
+            _collect_group(category, values, sink, seconds, connector)
+        )
+        for category, values in groups.items()
+    ]
+    counts = await asyncio.gather(*tasks)
+    return sum(counts)
