@@ -1,0 +1,40 @@
+{
+  "symbol": "BTCUSDT",
+  "days": 30,
+  "bars": 43200,
+  "sigma_1m_bps": 8.5035,
+  "median_abs_1m_bps": 3.4823,
+  "spread_bps": 0.0194,
+  "fee_bps": 5.0,
+  "slippage_bps": 5.0,
+  "windows": [
+    {
+      "seconds": 5,
+      "sigma_bps": 2.4547,
+      "cost_bps": 20.0194,
+      "coverage": 0.1226,
+      "verdict": "FAIL"
+    },
+    {
+      "seconds": 10,
+      "sigma_bps": 3.4715,
+      "cost_bps": 20.0194,
+      "coverage": 0.1734,
+      "verdict": "FAIL"
+    },
+    {
+      "seconds": 30,
+      "sigma_bps": 6.0129,
+      "cost_bps": 20.0194,
+      "coverage": 0.3004,
+      "verdict": "FAIL"
+    },
+    {
+      "seconds": 60,
+      "sigma_bps": 8.5035,
+      "cost_bps": 20.0194,
+      "coverage": 0.4248,
+      "verdict": "FAIL"
+    }
+  ]
+}

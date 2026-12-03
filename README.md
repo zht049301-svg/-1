@@ -16,6 +16,7 @@ P0 仓库隔离、事件模型、订单簿状态机、特征原语
 P1 双 WebSocket 公共采集
 P2 REST snapshot + Diff Depth 同步、DataValidity、缺口重同步
 P3 Parquet 事件存储、确定性回放、实时捕获验收
+P3.5 成本预检（5/10/30/60s taker 全部 FAIL）
 ```
 
 ## 运行
