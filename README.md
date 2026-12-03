@@ -17,6 +17,8 @@ P1 双 WebSocket 公共采集
 P2 REST snapshot + Diff Depth 同步、DataValidity、缺口重同步
 P3 Parquet 事件存储、确定性回放、实时捕获验收
 P3.5 成本预检（5/10/30/60s taker 全部 FAIL）
+P4 H01/H02、标签、实验注册表
+P4.5 第一轮裁决：Taker 5–60s NO-GO
 ```
 
 ## 运行
