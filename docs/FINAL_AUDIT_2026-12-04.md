@@ -113,7 +113,7 @@ Maker 60s E3 探测有 364 个往返、+20.54U，但同一路径买入持有约
 **PASS with caveats**
 
 - `git diff --check`、ruff、compileall、pytest：全绿
-- 68 测试（当前 68）
+- 70 测试（当前 70）
 - 无 Key/账户/下单路径
 - 报告包含 SHA-256、replay digest、feature digest
 - 采集数据被 `.gitignore` 排除；报告中的哈希用于定位本地 capture，不能脱离本地数据独立重建

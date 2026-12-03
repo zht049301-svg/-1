@@ -8,7 +8,7 @@
 
 | 阶段 | 状态 | 证据 |
 |---|---|---|
-| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`68` 测试、无 Key/账户/下单 |
+| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`70` 测试、无 Key/账户/下单 |
 | P1 公共 WS 采集 | PASS | `/public` + `/market` 双连接；60s 采集 195,819 条原始消息 |
 | P2 Snapshot + Diff / DataValidity | PASS | `U/u/pu`、六状态、缺口 INVALID、重同步受控注入 |
 | P3 Parquet + 确定性回放 | PASS | 同输入同 digest；`reports/g0_capture_60s.md`；`recover-store` 验证 |

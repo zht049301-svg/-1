@@ -17,15 +17,15 @@
 | 11 | 未知深度当零 | PARTIAL | 可见深度之外按不可见处理；E3 队列位置仍未知 |
 | 12 | 成交价格提前 | COVERED | `run_forward_paper` 只用 `T <= diff.E` 的成交 |
 | 13 | 重复扣成本 | COVERED | 标签与执行模型显式分项；测试验证 fees 只扣一次 |
-| 14 | 资金费错误 | PARTIAL | `taker_round_trip` 接受 `funding_quote`；未接入实际 8h 结算日历 |
+| 14 | 资金费错误 | COVERED | `funding_pnl_quote` 按 8h FundingEvent 结算；测试覆盖多空方向与边界 |
 | 15 | 合约规则版本不匹配 | COVERED | `exchange_filters.json` 记录 live `BTCUSDT` 过滤器；策略仍需每次启动复核 |
 
 ## 结论
 
 ```text
-COVERED: 9
+COVERED: 10
 COVERED_BY_PROTOCOL: 1
-PARTIAL: 4
+PARTIAL: 3
 OPEN: 1
 ```
 
