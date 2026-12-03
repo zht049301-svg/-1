@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baq-hft-lab"
+version = "0.1.0"
+description = "BAQ-HFT-LAB: second-level Binance USD-M research lab (read-only public data)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==2.3.3",
+    "fastparquet==2026.11.0",
+    "cramjam==2.14.0",
+    "fsspec==2026.9.0",
+    "duckdb==2.0.1",
+    "websockets==17.4",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+baq-hft = "baq_hft.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
