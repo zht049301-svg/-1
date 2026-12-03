@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import time
+from dataclasses import asdict, dataclass
 from typing import Callable, Iterable
 
 from websockets.asyncio.client import connect
@@ -13,7 +14,19 @@ from baq_hft.events import RawEvent
 
 PUBLIC_BASE = "wss://fstream.binance.com/public"
 MARKET_BASE = "wss://fstream.binance.com/market"
-PUBLIC_MARKERS = ("@depth", "@bookTicker")
+PUBLIC_MARKERS = ("@depth", "@rpiDepth", "@bookTicker")
+
+
+@dataclass
+class CollectorStats:
+    connections: int = 0
+    reconnects: int = 0
+    errors: int = 0
+    messages: int = 0
+    last_error: str | None = None
+
+    def to_dict(self) -> dict:
+        return asdict(self)
 
 
 def classify_stream(stream: str) -> str:
@@ -40,30 +53,55 @@ async def _collect_group(
     sink: Callable[[RawEvent], None],
     seconds: float,
     connector=connect,
+    stats: CollectorStats | None = None,
+    max_reconnects: int = 5,
+    backoff_seconds: float = 0.05,
 ) -> int:
     count = 0
     deadline = asyncio.get_running_loop().time() + seconds
-    async with connector(build_url(category, streams)) as websocket:
-        while True:
-            remaining = deadline - asyncio.get_running_loop().time()
-            if remaining <= 0:
+    reconnect_count = 0
+    while True:
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 0:
+            break
+        try:
+            async with connector(build_url(category, streams)) as websocket:
+                if stats:
+                    stats.connections += 1
+                while True:
+                    remaining = deadline - asyncio.get_running_loop().time()
+                    if remaining <= 0:
+                        return count
+                    try:
+                        raw = await asyncio.wait_for(websocket.recv(), remaining)
+                    except asyncio.TimeoutError:
+                        return count
+                    payload = json.loads(raw)
+                    stream = str(payload.get("stream", streams[0]))
+                    sink(
+                        RawEvent(
+                            connection_id=category,
+                            stream_type=stream,
+                            recv_wall_ns=time.time_ns(),
+                            recv_mono_ns=time.perf_counter_ns(),
+                            payload=payload,
+                        )
+                    )
+                    count += 1
+                    if stats:
+                        stats.messages += 1
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            if stats:
+                stats.errors += 1
+                stats.last_error = f"{type(exc).__name__}: {exc}"
+            if reconnect_count >= max_reconnects:
                 break
-            try:
-                raw = await asyncio.wait_for(websocket.recv(), remaining)
-            except asyncio.TimeoutError:
-                break
-            payload = json.loads(raw)
-            stream = str(payload.get("stream", streams[0]))
-            sink(
-                RawEvent(
-                    connection_id=category,
-                    stream_type=stream,
-                    recv_wall_ns=time.time_ns(),
-                    recv_mono_ns=time.perf_counter_ns(),
-                    payload=payload,
-                )
-            )
-            count += 1
+            reconnect_count += 1
+            if stats:
+                stats.reconnects += 1
+            await asyncio.sleep(min(backoff_seconds * (2 ** (reconnect_count - 1)), 1.0))
     return count
 
 
@@ -72,11 +110,21 @@ async def collect(
     sink: Callable[[RawEvent], None],
     seconds: float,
     connector=connect,
+    stats: CollectorStats | None = None,
+    max_reconnects: int = 5,
 ) -> int:
     groups = split_streams(streams)
     tasks = [
         asyncio.create_task(
-            _collect_group(category, values, sink, seconds, connector)
+            _collect_group(
+                category,
+                values,
+                sink,
+                seconds,
+                connector,
+                stats,
+                max_reconnects,
+            )
         )
         for category, values in groups.items()
     ]

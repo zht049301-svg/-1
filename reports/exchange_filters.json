@@ -1,0 +1,15 @@
+{
+  "source": "GET https://fapi.binance.com/fapi/v1/exchangeInfo",
+  "checked_wall_ns": 1796328351114905600,
+  "symbol": "BTCUSDT",
+  "filters": {
+    "symbol": "BTCUSDT",
+    "price_tick": 0.1,
+    "min_qty": 0.001,
+    "qty_step": 0.001,
+    "market_min_qty": 0.001,
+    "market_qty_step": 0.001,
+    "min_notional": 50.0
+  },
+  "note": "public read-only exchangeInfo; no key"
+}

@@ -31,4 +31,12 @@ def test_registry_rejects_duplicate(tmp_path) -> None:
     )
     assert registry.register(spec)
     assert not registry.register(spec)
+    registry.record_result(
+        "H02-001",
+        result="NO-GO",
+        artifact_hash="abc",
+        attempt_count=1,
+        failure_reason="coverage<1",
+    )
+    assert registry.outcomes("H02-001")[0]["result"] == "NO-GO"
     assert registry.verify() == []

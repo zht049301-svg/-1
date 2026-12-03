@@ -1,0 +1,171 @@
+{
+  "capture": "data\\capture_60s",
+  "symbol": "BTCUSDT",
+  "side": "LONG",
+  "qty": 0.001,
+  "horizon_seconds": 5.0,
+  "quote_points": 570,
+  "results": [
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51725.9,
+        "notional": 51.7259,
+        "fee_quote": 0.02586295,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:50.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51671.2,
+        "notional": 51.6712,
+        "fee_quote": 0.0258356,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:50.0ms"
+      },
+      "gross_pnl": -0.05470000000000437,
+      "fees": 0.051698549999999996,
+      "funding": 0.0,
+      "net_pnl": -0.10639855000000437,
+      "net_bps": -20.56968559271165,
+      "latency_ms": 50.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "status": "SIMULATED"
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51725.9,
+        "notional": 51.7259,
+        "fee_quote": 0.02586295,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:100.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51671.2,
+        "notional": 51.6712,
+        "fee_quote": 0.0258356,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:100.0ms"
+      },
+      "gross_pnl": -0.05470000000000437,
+      "fees": 0.051698549999999996,
+      "funding": 0.0,
+      "net_pnl": -0.10639855000000437,
+      "net_bps": -20.56968559271165,
+      "latency_ms": 100.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "status": "SIMULATED"
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51713.7,
+        "notional": 51.713699999999996,
+        "fee_quote": 0.025856849999999997,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:250.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51675.2,
+        "notional": 51.6752,
+        "fee_quote": 0.0258376,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:250.0ms"
+      },
+      "gross_pnl": -0.0385,
+      "fees": 0.051694449999999996,
+      "funding": 0.0,
+      "net_pnl": -0.09019445,
+      "net_bps": -17.441113283327244,
+      "latency_ms": 250.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "status": "SIMULATED"
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51711.4,
+        "notional": 51.711400000000005,
+        "fee_quote": 0.025855700000000002,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:500.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51691.2,
+        "notional": 51.691199999999995,
+        "fee_quote": 0.025845599999999996,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_diff+latency:500.0ms"
+      },
+      "gross_pnl": -0.020200000000004367,
+      "fees": 0.0517013,
+      "funding": 0.0,
+      "net_pnl": -0.07190130000000436,
+      "net_bps": -13.904342176000718,
+      "latency_ms": 500.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "status": "SIMULATED"
+    }
+  ],
+  "interpretation": "single stored path; not a strategy edge or live fill"
+}

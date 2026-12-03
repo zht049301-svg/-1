@@ -1,0 +1,70 @@
+{
+  "capture": "data\\capture_5s_b",
+  "symbol": "BTCUSDT",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "gate": "G0-A",
+      "status": "PASS",
+      "metrics": {
+        "diffs": 41,
+        "manifest_files": 1,
+        "raw": {}
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-B",
+      "status": "PASS",
+      "metrics": {
+        "state": "LIVE_VALID",
+        "last_update_id": 12324915999142,
+        "digest": "3a73dc60a43f6c1713f629f399b2a204f156f97d120c308e31b03128d31f9d02",
+        "sequence_issues": 0
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-C",
+      "status": "UNKNOWN",
+      "metrics": {
+        "samples": 0
+      },
+      "reasons": [
+        "receive timestamps absent; G0-C not measured"
+      ]
+    },
+    {
+      "gate": "G0-D",
+      "status": "PASS",
+      "metrics": {
+        "gaps": 0,
+        "resync_evidence": "not present in stored capture"
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-E",
+      "status": "PASS",
+      "metrics": {
+        "first_digest": "3a73dc60a43f6c1713f629f399b2a204f156f97d120c308e31b03128d31f9d02",
+        "second_digest": "3a73dc60a43f6c1713f629f399b2a204f156f97d120c308e31b03128d31f9d02",
+        "same": true
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-F",
+      "status": "PASS",
+      "metrics": {
+        "vectors": 33,
+        "digest": "cd6058de1a93f875706ea5e3730d494feb421c8720aa850c53acb6145ae51a90",
+        "repeat_digest": "cd6058de1a93f875706ea5e3730d494feb421c8720aa850c53acb6145ae51a90"
+      },
+      "reasons": []
+    }
+  ],
+  "snapshot_last_update_id": 12324915450321,
+  "diff_count": 41,
+  "status_note": "UNKNOWN/FAIL is not converted into a pass by this evaluator"
+}

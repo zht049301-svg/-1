@@ -23,6 +23,8 @@ P5 IC / Purged Walk-Forward / Block Bootstrap
 P6 Taker-Taker 模拟
 P7 滑点压力测试
 P8 No-trade Paper 控制（Taker NO-GO 下 0 笔）
+P4–P8 扩展：H01–H09、Reality Check/近似 DSR、逐档撮合、RPI 独立盘口
+当前测试：64 passed；G0/RPI/性能/Paper/Maker 探测均有报告。
 ```
 
 ## 运行
@@ -32,3 +34,19 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 powershell -ExecutionPolicy Bypass -File .\run_ci.ps1
 ```
+
+## 证据入口
+
+```text
+reports/g0_capture.md           G0 数据质量门
+reports/g0_rpi.md               RPI 官方流 G0
+reports/performance.md          本地性能
+reports/stress_g0.json          E2 压力情景（ASSUMED）
+reports/execution_sim_60s.json  t+latency E1 执行时间线
+reports/maker_study_60s.json    E3 Maker 队列探测（INSUFFICIENT_EVIDENCE）
+reports/forward_paper.json      P8 前向 Paper（0 交易）
+docs/IMPLEMENTATION_STATUS.md   当前实现与未证明项
+```
+
+安全边界：无真实账户、无 Key、无 Testnet、无订单；所有策略结论必须由
+预注册实验和样本外证据决定。

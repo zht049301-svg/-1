@@ -21,6 +21,11 @@ class ExperimentSpec:
     execution_model: str
     kill_criteria: str
     status: str = "REGISTERED"
+    attempt_count: int = 0
+    artifact_hash: str = ""
+    result: str = ""
+    failure_reason: str = ""
+    researcher_decision_log: str = ""
 
     def digest(self) -> str:
         raw = json.dumps(asdict(self), sort_keys=True, ensure_ascii=False)
@@ -56,6 +61,10 @@ class ExperimentRegistry:
         issues = []
         seen = set()
         for record in self.entries():
+            if record.get("type") == "result":
+                if not record.get("experiment_id"):
+                    issues.append("result missing experiment_id")
+                continue
             spec = record.get("spec", {})
             experiment_id = spec.get("experiment_id")
             if not experiment_id:
@@ -66,3 +75,40 @@ class ExperimentRegistry:
             if record.get("digest") != ExperimentSpec(**spec).digest():
                 issues.append(f"digest mismatch: {experiment_id}")
         return issues
+
+    def record_result(
+        self,
+        experiment_id: str,
+        *,
+        result: str,
+        artifact_hash: str,
+        attempt_count: int,
+        failure_reason: str = "",
+        researcher_decision_log: str = "",
+    ) -> None:
+        if not any(
+            item.get("type", "spec") == "spec"
+            and item.get("spec", {}).get("experiment_id") == experiment_id
+            for item in self.entries()
+        ):
+            raise ValueError(f"unknown experiment_id: {experiment_id}")
+        record = {
+            "type": "result",
+            "experiment_id": experiment_id,
+            "result": result,
+            "artifact_hash": artifact_hash,
+            "attempt_count": attempt_count,
+            "failure_reason": failure_reason,
+            "researcher_decision_log": researcher_decision_log,
+        }
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+    def outcomes(self, experiment_id: str | None = None) -> list[dict]:
+        return [
+            item
+            for item in self.entries()
+            if item.get("type") == "result"
+            and (experiment_id is None or item.get("experiment_id") == experiment_id)
+        ]

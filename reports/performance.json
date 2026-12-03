@@ -1,0 +1,68 @@
+{
+  "events": 3000,
+  "layers": {
+    "parse": {
+      "samples": 3000,
+      "p50_ns": 2800.0,
+      "p95_ns": 4600.0,
+      "p99_ns": 5500.0,
+      "p999_ns": 11000.0,
+      "mean_ns": 6213.533333333334,
+      "throughput_per_second": 160939.02556784652
+    },
+    "book_update": {
+      "samples": 3000,
+      "p50_ns": 700.0,
+      "p95_ns": 1000.0,
+      "p99_ns": 1300.0,
+      "p999_ns": 3200.0,
+      "mean_ns": 747.1333333333333,
+      "throughput_per_second": 1338449.183545998
+    },
+    "feature_update": {
+      "samples": 3000,
+      "p50_ns": 10100.0,
+      "p95_ns": 14800.0,
+      "p99_ns": 16900.0,
+      "p999_ns": 19800.0,
+      "mean_ns": 10616.433333333332,
+      "throughput_per_second": 94193.59295180741
+    },
+    "replay_batch": {
+      "samples": 3,
+      "p50_ns": 179900.0,
+      "p95_ns": 181600.0,
+      "p99_ns": 181600.0,
+      "p999_ns": 181600.0,
+      "mean_ns": 180200,
+      "throughput_per_second": 5549.389567147614
+    },
+    "parquet_write": {
+      "samples": 1,
+      "elapsed_ns": 82397800
+    },
+    "memory": {
+      "peak_bytes": 158432
+    }
+  },
+  "limits": [
+    "local CPU/IO only",
+    "not network or exchange latency",
+    "feature benchmark instantiates one engine per event and is a diagnostic upper bound",
+    "parquet write includes manifest hashing"
+  ],
+  "coverage": {
+    "single_message_parse": "MEASURED",
+    "throughput": "MEASURED",
+    "dual_connection_total": "NOT_MEASURED",
+    "book_update": "MEASURED",
+    "feature_compute": "MEASURED",
+    "write": "MEASURED",
+    "cpu": "NOT_MEASURED",
+    "memory_peak": "MEASURED",
+    "disk_write": "MEASURED",
+    "replay_speed": "MEASURED",
+    "long_run_stability": "NOT_MEASURED",
+    "reconnect_time": "CONTROLLED_ONLY"
+  }
+}

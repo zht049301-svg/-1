@@ -1,0 +1,311 @@
+{
+  "capture": "data\\capture_60s",
+  "symbol": "BTCUSDT",
+  "side": "LONG",
+  "qty": 0.001,
+  "entry_source": "capture_snapshot",
+  "exit_source": "capture_last_valid_book",
+  "results": [
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51727.3,
+        "notional": 51.72730000000001,
+        "fee_quote": 0.025863650000000002,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+base+latency:50.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 52622.8,
+        "notional": 52.622800000000005,
+        "fee_quote": 0.026311400000000002,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+base+latency:50.0ms"
+      },
+      "gross_pnl": 0.8955000000000001,
+      "fees": 0.05217505,
+      "funding": 0.0,
+      "net_pnl": 0.8433249500000001,
+      "net_bps": 163.03285692468,
+      "latency_ms": 50.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "base",
+        "spread_multiplier": 1.0,
+        "slippage_bps": 0.0,
+        "latency_ms": 50.0,
+        "depth_factor": 1.0,
+        "partial_ratio": 1.0,
+        "label": "ASSUMED"
+      }
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51753.213675000006,
+        "notional": 51.753213675000005,
+        "fee_quote": 0.025876606837500003,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+wide_spread+latency:100.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 52594.88940000001,
+        "notional": 52.59488940000001,
+        "fee_quote": 0.026297444700000006,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+wide_spread+latency:100.0ms"
+      },
+      "gross_pnl": 0.841675725000001,
+      "fees": 0.05217405153750001,
+      "funding": 0.0,
+      "net_pnl": 0.7895016734625009,
+      "net_bps": 152.55123641604482,
+      "latency_ms": 100.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "wide_spread",
+        "spread_multiplier": 2.0,
+        "slippage_bps": 5.0,
+        "latency_ms": 100.0,
+        "depth_factor": 1.0,
+        "partial_ratio": 1.0,
+        "label": "ASSUMED"
+      }
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51727.325000000004,
+        "notional": 51.72732500000001,
+        "fee_quote": 0.025863662500000002,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+thin_book+latency:100.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 52622.0,
+        "notional": 52.622,
+        "fee_quote": 0.026311,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+thin_book+latency:100.0ms"
+      },
+      "gross_pnl": 0.8946749999999957,
+      "fees": 0.0521746625,
+      "funding": 0.0,
+      "net_pnl": 0.8425003374999956,
+      "net_bps": 162.87336286962366,
+      "latency_ms": 100.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "thin_book",
+        "spread_multiplier": 1.5,
+        "slippage_bps": 0.0,
+        "latency_ms": 100.0,
+        "depth_factor": 3.0,
+        "partial_ratio": 1.0,
+        "label": "ASSUMED"
+      }
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51753.16365,
+        "notional": 51.753163650000005,
+        "fee_quote": 0.025876581825000005,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+latency_250ms+latency:250.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 52596.488600000004,
+        "notional": 52.59648860000001,
+        "fee_quote": 0.026298244300000006,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+latency_250ms+latency:250.0ms"
+      },
+      "gross_pnl": 0.843324950000002,
+      "fees": 0.05217482612500001,
+      "funding": 0.0,
+      "net_pnl": 0.7911501238750019,
+      "net_bps": 152.8699055434463,
+      "latency_ms": 250.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "latency_250ms",
+        "spread_multiplier": 1.0,
+        "slippage_bps": 5.0,
+        "latency_ms": 250.0,
+        "depth_factor": 1.0,
+        "partial_ratio": 1.0,
+        "label": "ASSUMED"
+      }
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 51779.027299999994,
+        "notional": 51.779027299999996,
+        "fee_quote": 0.025889513649999998,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+latency_500ms+latency:500.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.001,
+        "filled_qty": 0.001,
+        "vwap": 52570.177200000006,
+        "notional": 52.5701772,
+        "fee_quote": 0.0262850886,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+latency_500ms+latency:500.0ms"
+      },
+      "gross_pnl": 0.7911499000000113,
+      "fees": 0.05217460224999999,
+      "funding": 0.0,
+      "net_pnl": 0.7389752977500113,
+      "net_bps": 142.7171069607967,
+      "latency_ms": 500.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "latency_500ms",
+        "spread_multiplier": 1.0,
+        "slippage_bps": 10.0,
+        "latency_ms": 500.0,
+        "depth_factor": 1.0,
+        "partial_ratio": 1.0,
+        "label": "ASSUMED"
+      }
+    },
+    {
+      "side": "LONG",
+      "entry": {
+        "side": "LONG",
+        "requested_qty": 0.001,
+        "filled_qty": 0.0005,
+        "vwap": 51779.027299999994,
+        "notional": 25.889513649999998,
+        "fee_quote": 0.012944756824999999,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_snapshot+partial_50pct+latency:50.0ms"
+      },
+      "exit": {
+        "side": "SHORT",
+        "requested_qty": 0.0005,
+        "filled_qty": 0.0005,
+        "vwap": 52570.177200000006,
+        "notional": 26.2850886,
+        "fee_quote": 0.0131425443,
+        "levels_consumed": 1,
+        "complete": true,
+        "reason": "filled",
+        "source": "capture_last_valid_book+partial_50pct+latency:50.0ms"
+      },
+      "gross_pnl": 0.39557495000000564,
+      "fees": 0.026087301124999997,
+      "funding": 0.0,
+      "net_pnl": 0.3694876488750056,
+      "net_bps": 142.7171069607967,
+      "latency_ms": 50.0,
+      "assumptions": [
+        "visible depth only",
+        "fixed taker fee",
+        "fixed slippage bps",
+        "latency scenario is ASSUMED, not exchange-measured"
+      ],
+      "scenario": {
+        "name": "partial_50pct",
+        "spread_multiplier": 1.0,
+        "slippage_bps": 10.0,
+        "latency_ms": 50.0,
+        "depth_factor": 1.0,
+        "partial_ratio": 0.5,
+        "label": "ASSUMED"
+      }
+    }
+  ],
+  "note": "ASSUMED stress inputs; not observed live execution",
+  "account_check": {
+    "equity_u": 50.0,
+    "leverage": 5.0,
+    "entry_notional_u": 51.72730000000001,
+    "check": {
+      "allowed": true,
+      "reason": "ok",
+      "notional": 51.72730000000001,
+      "required_margin": 10.345460000000001,
+      "max_notional": 250.0
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "capture": "data\\capture_60s",
+  "symbol": "BTCUSDT",
+  "overall": "PASS",
+  "gates": [
+    {
+      "gate": "G0-A",
+      "status": "PASS",
+      "metrics": {
+        "diffs": 578,
+        "manifest_files": 2,
+        "raw": {
+          "raw_sha256": "1a07fbdb654e268e3ace7b7c9097aa321bfcd5fba3c8025e764f090666f7e240",
+          "raw_lines": 195819,
+          "raw_manifest_present": true,
+          "raw_connections": [
+            "market",
+            "public"
+          ],
+          "raw_stream_counts": {
+            "btcusdt@aggTrade": 35452,
+            "btcusdt@bookTicker": 159789,
+            "btcusdt@depth@100ms": 578
+          }
+        },
+        "normalized_diff_count": 578,
+        "normalized_trade_count": 35452,
+        "raw_depth_count": 578,
+        "raw_agg_trade_count": 35452
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-B",
+      "status": "PASS",
+      "metrics": {
+        "state": "LIVE_VALID",
+        "last_update_id": 12325125984590,
+        "digest": "63095d15f331fe823c3e7142ddefc5544b3e28a346ecf5dc692160520d13701b",
+        "sequence_issues": 0
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-C",
+      "status": "PASS",
+      "metrics": {
+        "samples": 578,
+        "skew_p50_ms": 967.8124,
+        "skew_p95_ms": 1702.4491,
+        "skew_p99_ms": 1944.4723,
+        "skew_min_ms": 923.9611,
+        "skew_max_ms": 2008.3669,
+        "monotonic_disorders": 0,
+        "threshold_p99_ms": 10000.0,
+        "status_note": "local receive skew; not exchange latency"
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-D",
+      "status": "PASS",
+      "metrics": {
+        "gaps": 0,
+        "resync_evidence": "data\\capture_60s\\g0_resync_evidence.json",
+        "reconnect_success": true
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-E",
+      "status": "PASS",
+      "metrics": {
+        "first_digest": "63095d15f331fe823c3e7142ddefc5544b3e28a346ecf5dc692160520d13701b",
+        "second_digest": "63095d15f331fe823c3e7142ddefc5544b3e28a346ecf5dc692160520d13701b",
+        "same": true
+      },
+      "reasons": []
+    },
+    {
+      "gate": "G0-F",
+      "status": "PASS",
+      "metrics": {
+        "vectors": 570,
+        "digest": "2003af8d9ada6f34685d939fb74f856a8d06f0aa95da2356731c50881735994d",
+        "repeat_digest": "2003af8d9ada6f34685d939fb74f856a8d06f0aa95da2356731c50881735994d"
+      },
+      "reasons": []
+    }
+  ],
+  "snapshot_last_update_id": 12325106206827,
+  "diff_count": 578,
+  "status_note": "UNKNOWN/FAIL is not converted into a pass by this evaluator"
+}

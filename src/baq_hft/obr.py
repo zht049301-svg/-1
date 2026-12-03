@@ -19,6 +19,10 @@ class SequenceGap(RuntimeError):
     pass
 
 
+class BookInvariantError(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class BookView:
     symbol: str
@@ -91,6 +95,9 @@ class OrderBook:
                 self.asks.pop(price, None)
             else:
                 self.asks[price] = qty
+        if self.bids and self.asks and max(self.bids) >= min(self.asks):
+            self.invalidate()
+            raise BookInvariantError("crossed or locked book")
 
     def invalidate(self) -> None:
         self.state = BookState.INVALID
@@ -101,6 +108,13 @@ class OrderBook:
         self.state = BookState.RESYNC
         self.bids.clear()
         self.asks.clear()
+
+    def depth(self, levels: int = 5) -> tuple[list[tuple[float, float]], list[tuple[float, float]]]:
+        if levels <= 0:
+            raise ValueError("levels must be positive")
+        bids = sorted(self.bids.items(), reverse=True)[:levels]
+        asks = sorted(self.asks.items())[:levels]
+        return bids, asks
 
     def view(self) -> BookView:
         best_bid = max(self.bids) if self.bids else None

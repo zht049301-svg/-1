@@ -5,12 +5,14 @@ from __future__ import annotations
 import asyncio
 import json
 
-from baq_hft.mdg import build_url, classify_stream, collect, split_streams
+from baq_hft.mdg import CollectorStats, build_url, classify_stream, collect, split_streams
+from baq_hft.run_g0_fault_injection import FlakyConnector
 
 
 def test_classify_and_split() -> None:
     assert classify_stream("btcusdt@depth@100ms") == "public"
     assert classify_stream("btcusdt@bookTicker") == "public"
+    assert classify_stream("btcusdt@rpiDepth@500ms") == "public"
     assert classify_stream("btcusdt@aggTrade") == "market"
     groups = split_streams(["btcusdt@depth@100ms", "btcusdt@aggTrade"])
     assert groups == {
@@ -76,3 +78,22 @@ def test_collect_splits_connections() -> None:
     assert count >= 2
     assert len(connector.urls) == 2
     assert all(event.recv_mono_ns > 0 for event in events)
+
+
+def test_controlled_disconnect_reconnects() -> None:
+    connector = FlakyConnector()
+    stats = CollectorStats()
+    count = asyncio.run(
+        collect(
+            ["btcusdt@depth@100ms"],
+            lambda event: None,
+            seconds=0.2,
+            connector=connector,
+            stats=stats,
+            max_reconnects=2,
+        )
+    )
+    assert count == 1
+    assert stats.errors == 1
+    assert stats.reconnects == 1
+    assert stats.connections == 1

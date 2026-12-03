@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from baq_hft.events import DiffDepth
-from baq_hft.obr import BookState, OrderBook, SequenceGap
-from baq_hft.validity import DataValidity, validity_for
+from baq_hft.obr import BookInvariantError, BookState, OrderBook, SequenceGap
+from baq_hft.validity import DataValidity, ValidityMonitor, ValiditySample, validity_for
 
 SnapshotProvider = Callable[[], tuple[int, list[tuple[float, float]], list[tuple[float, float]]]]
 
@@ -38,6 +38,7 @@ class BookFeed:
         self.book.start_buffering()
         self.buffer: list[DiffDepth] = []
         self.stats = FeedStats()
+        self.monitor = ValidityMonitor()
 
     @property
     def validity(self) -> DataValidity:
@@ -51,6 +52,9 @@ class BookFeed:
 
     def on_diff(self, diff: DiffDepth) -> bool:
         self.stats.messages += 1
+        self.monitor.mark_event(
+            diff.recv_wall_ns if diff.recv_wall_ns is not None else diff.E * 1_000_000
+        )
         if self.book.state in (BookState.SNAPSHOT_SYNC, BookState.LIVE_VALID):
             try:
                 applied = self.book.apply_diff(
@@ -58,7 +62,13 @@ class BookFeed:
                 )
             except SequenceGap:
                 self.stats.gaps += 1
+                self.monitor.mark_sequence_error()
                 self._buffer_and_resync(diff)
+                return False
+            except BookInvariantError:
+                self.stats.gaps += 1
+                self.monitor.mark_sequence_error()
+                self.book.invalidate()
                 return False
             if applied:
                 self.stats.applied += 1
@@ -81,6 +91,9 @@ class BookFeed:
         self.book.apply_snapshot(*snapshot)
         self._replay_buffer()
 
+    def validity_sample(self, now_ns: int | None = None) -> ValiditySample:
+        return self.monitor.sample(self.book.state, now_ns)
+
     def _buffer_and_resync(self, diff: DiffDepth) -> None:
         self.buffer = [diff]
         self.resync()
@@ -94,6 +107,10 @@ class BookFeed:
                     diff.U, diff.u, diff.pu, list(diff.bids), list(diff.asks)
                 )
             except SequenceGap:
+                self.stats.gaps += 1
+                self.book.invalidate()
+                break
+            except BookInvariantError:
                 self.stats.gaps += 1
                 self.book.invalidate()
                 break
