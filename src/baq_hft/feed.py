@@ -28,10 +28,12 @@ class BookFeed:
         snapshot_provider: SnapshotProvider,
         *,
         max_buffer: int = 1000,
+        allow_resync: bool = True,
     ) -> None:
         self.symbol = symbol
         self.snapshot_provider = snapshot_provider
         self.max_buffer = max_buffer
+        self.allow_resync = allow_resync
         self.book = OrderBook(symbol)
         self.book.start_buffering()
         self.buffer: list[DiffDepth] = []
@@ -69,6 +71,10 @@ class BookFeed:
         return False
 
     def resync(self) -> None:
+        if not self.allow_resync:
+            self.book.invalidate()
+            self.buffer = []
+            return
         self.stats.resyncs += 1
         self.book.resync()
         snapshot = self.snapshot_provider()

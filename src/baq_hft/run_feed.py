@@ -24,16 +24,25 @@ def main(argv: list[str] | None = None) -> int:
         symbol,
         lambda: fetch_depth_snapshot(symbol, limit=args.limit),
     )
-    feed.start()
+    collected = []
 
     def sink(event) -> None:
         payload = event.payload.get("data", {})
         if "U" in payload and "u" in payload and "pu" in payload:
-            feed.on_diff(parse_diff_depth(payload))
+            diff = parse_diff_depth(payload)
+            collected.append(diff)
+            feed.on_diff(diff)
 
-    asyncio.run(
-        collect([f"{symbol.lower()}@depth@100ms"], sink, args.seconds)
-    )
+    async def run() -> None:
+        task = asyncio.create_task(
+            collect([f"{symbol.lower()}@depth@100ms"], sink, args.seconds)
+        )
+        # Buffer diffs first, then snapshot: official sync order.
+        await asyncio.sleep(1.0)
+        await asyncio.to_thread(feed.start)
+        await task
+
+    asyncio.run(run())
     view = feed.book.view()
     print(
         json.dumps(
