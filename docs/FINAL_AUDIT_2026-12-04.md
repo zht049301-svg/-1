@@ -72,8 +72,10 @@ G0-C 为本地接收 skew，不是交易所网络延迟。
 - Purged Walk-Forward、Block Bootstrap、Reality Check、近似 DSR 已实现
 - 15 项泄漏审计：10 covered / 1 protocol / 3 partial / 1 open
 - 未闭合项：跨时段选择偏差，以及若干 `PARTIAL` 的状态/资金费/队列证据
-- exact Hansen SPA 和 online feature daemon 仍未实现；DSR 已支持显式 trial variance，
-  无 trial variance 时仍标记为近似
+- exact Hansen 2005 SPA 已实现（studentized + consistent/lower/upper recentering +
+  stationary bootstrap + Politis-White 块长），IID 校准见 `reports/spa_calibration.md`；
+  online feature daemon 仍未实现；DSR 已支持显式 trial variance，无 trial variance
+  时仍标记为近似
 
 因此不得把本项目的策略候选标成正式 PASS。
 
@@ -119,7 +121,7 @@ Maker 60s E3 探测有 364 个往返、+20.54U，但同一路径买入持有约
 **PASS with caveats**
 
 - `git diff --check`、ruff、compileall、pytest：全绿
-- 89 测试（当前 89）
+- 108 测试（当前 108）
 - 无 Key/账户/下单路径
 - 报告包含 SHA-256、replay digest、feature digest
 - 采集数据被 `.gitignore` 排除；报告中的哈希用于定位本地 capture，不能脱离本地数据独立重建
@@ -132,7 +134,7 @@ Maker 60s E3 探测有 364 个往返、+20.54U，但同一路径买入持有约
 Maker 队列校准：NOT_RUN
 真实断线观测：NOT_OBSERVED
 长时间跨时段 1–10s 样本：NOT_ENOUGH
-完整 SPA/DSR：PARTIAL
+SPA：PASS（IID 校准）；DSR：PARTIAL（trial variance 可选）
 泄漏审计：1 项 OPEN
 ```
 

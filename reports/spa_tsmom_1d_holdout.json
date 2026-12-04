@@ -1,0 +1,44 @@
+{
+  "source": "reports/tsmom_1d_v1.json",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "strategies": 3,
+  "observations": 109,
+  "first_day": "2026-01-05",
+  "last_day": "2026-10-09",
+  "spa": {
+    "statistic": 0.0,
+    "p_value": 0.6216891554222889,
+    "p_value_lower": 0.551224387806097,
+    "p_value_consistent": 0.6216891554222889,
+    "p_value_upper": 0.6216891554222889,
+    "alpha": 0.05,
+    "pass": false,
+    "strategies": 3,
+    "observations": 109,
+    "iterations": 2000,
+    "expected_block_length": 1.4429202682365372,
+    "valid_strategies": 3,
+    "mean_excess": [
+      -0.007388161448803557,
+      -0.033777029213257884,
+      -0.03264968046241511
+    ],
+    "standard_error": [
+      0.11117894267119645,
+      0.15693757453691945,
+      0.1508097717715959
+    ],
+    "implementation": "HANSEN_2005_SPA_STATIONARY_BOOTSTRAP",
+    "exact_hansen_2005": true,
+    "benchmark": "zero"
+  },
+  "kind": "POST_HOC_MULTIPLE_TESTING_CHECK",
+  "window": {
+    "since": "2026-01-01",
+    "until": "2026-12-31"
+  }
+}

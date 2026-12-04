@@ -1,0 +1,61 @@
+{
+  "config": {
+    "replications": 200,
+    "iterations": 300,
+    "alpha": 0.05,
+    "seed": 20261204,
+    "output": "reports\\spa_calibration.json"
+  },
+  "rows": [
+    {
+      "strategies": 1,
+      "observations": 250,
+      "replications": 200,
+      "iterations": 300,
+      "alpha": 0.05,
+      "empirical_size": 0.08,
+      "mean_p_value": 0.35435215946843857,
+      "median_block_length": 1.0
+    },
+    {
+      "strategies": 2,
+      "observations": 250,
+      "replications": 200,
+      "iterations": 300,
+      "alpha": 0.05,
+      "empirical_size": 0.055,
+      "mean_p_value": 0.4550664451827242,
+      "median_block_length": 1.0
+    },
+    {
+      "strategies": 8,
+      "observations": 250,
+      "replications": 200,
+      "iterations": 300,
+      "alpha": 0.05,
+      "empirical_size": 0.045,
+      "mean_p_value": 0.5261794019933554,
+      "median_block_length": 1.0
+    },
+    {
+      "strategies": 8,
+      "observations": 1000,
+      "replications": 200,
+      "iterations": 300,
+      "alpha": 0.05,
+      "empirical_size": 0.06,
+      "mean_p_value": 0.5050498338870432,
+      "median_block_length": 1.0
+    },
+    {
+      "strategies": 8,
+      "observations": 3000,
+      "replications": 200,
+      "iterations": 300,
+      "alpha": 0.05,
+      "empirical_size": 0.07,
+      "mean_p_value": 0.48327242524916947,
+      "median_block_length": 1.0
+    }
+  ]
+}

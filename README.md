@@ -24,8 +24,24 @@ P6 Taker-Taker 模拟
 P7 滑点压力测试
 P8 No-trade Paper 控制（Taker NO-GO 下 0 笔）
 P4–P8 扩展：H01–H09、Reality Check/近似 DSR、逐档撮合、RPI 独立盘口
-当前测试：89 passed；G0/RPI/性能/Paper/Maker/Parity/Recovery/Funding/Liquidation/Carry/TSMOM/XSREV/OI 均有报告。
+P9–P14 扩展：强平观察、Carry、TSMOM、XSREV、OI/Taker、RPI OOS
+P15 发布收口：exact Hansen 2005 SPA、公共延迟探针、策略无关 Paper 运行时
+当前版本：1.0.0；测试：108 passed；G0/RPI/性能/Paper/Maker/Parity/Recovery/Funding/
+Liquidation/Carry/TSMOM/XSREV/OI/SPA 均有报告。
 ```
+
+## 1.0.0 新增
+
+```text
+src/baq_hft/validation.py::hansen_spa_exact   exact Hansen 2005 SPA
+src/baq_hft/run_spa_calibration.py            原假设拒真率校准
+src/baq_hft/latency.py + run_latency_probe.py 公共端点 RTT / 时钟偏移
+src/baq_hft/paper_runtime.py                  策略无关离线 Paper + SQLite 账本
+src/baq_hft/run_paper_session.py              回放采集数据跑 Paper
+```
+
+策略结论不变：**候选 0，NO-GO**。新增模块只提升研究/执行基础设施与可审计性，
+不构成任何策略 PASS。
 
 ## 运行
 

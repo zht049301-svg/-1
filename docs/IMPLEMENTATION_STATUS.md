@@ -8,14 +8,14 @@
 
 | 阶段 | 状态 | 证据 |
 |---|---|---|
-| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`89` 测试、无 Key/账户/下单 |
+| P0 隔离/事件/OBR/特征原语 | PASS | 独立 Git repo、`108` 测试、无 Key/账户/下单 |
 | P1 公共 WS 采集 | PASS | `/public` + `/market` 双连接；60s 采集 195,819 条原始消息 |
 | P2 Snapshot + Diff / DataValidity | PASS | `U/u/pu`、六状态、缺口 INVALID、重同步受控注入 |
 | P3 Parquet + 确定性回放 | PASS | 同输入同 digest；`reports/g0_capture_60s.md`；`recover-store` 验证 |
 | P3.5 成本预检 | PASS / 策略 NO-GO | 5/10/30/60s Taker CostCoverage 全部 FAIL |
 | P4 H01–H09 | IMPLEMENTED | H01/H02/H04/H05/H06/H08/H09 + H03/H07 `NEW_PROPOSAL` 组合定义；1/5/10/30/60s 窗口 |
 | P4 parity | PASS | `parity_60s_event/arrival`：streaming vs direct book/feature digest 相同 |
-| P5 实验/统计 | PARTIAL | IC、Purged WF、Block Bootstrap、Reality Check、SPA-style、DSR（可选试验方差）、注册表结果记录；exact Hansen SPA 未实现 |
+| P5 实验/统计 | PASS | IC、Purged WF、Block Bootstrap、Reality Check、SPA-style、DSR（可选试验方差）、**exact Hansen 2005 SPA**（studentized + 三种 recentering + stationary bootstrap + Politis-White 块长）、注册表结果记录；校准见 `reports/spa_calibration.md` |
 | P6 Taker 模拟 | PASS（研究） | 逐档 VWAP、固定延迟情景、部分成交、费用、50U 保证金、最小名义 |
 | P7 压力测试 | PASS（假设） | spread/slippage/depth/latency/partial 六情景，全部标 `ASSUMED` |
 | P7.5 Maker 探测 | INSUFFICIENT_EVIDENCE | 60s E3：364 往返、+20.54U，但路径买入持有 +173.1bps；不能称 Alpha |
@@ -26,6 +26,8 @@
 | P12 XSREV-7D 原型 | CLOSED / REJECTED | 固定 6 币周反转；holdout 负、全期破产、PF<1.2 |
 | P13 OI/Taker 过滤器 | CLOSED / NO_SIGNAL | 29d 三币 IC 全部低于 family-wise 阈值 0.1205 |
 | P14 RPI 双盘口 | CLOSED / NOT_CONFIRMED | 两段独立 300s；mid 预测 IC 5s/30s 符号翻转，RPI OBI 低于门槛 |
+| P15 Paper 运行时 | PASS（控制组） | `paper_runtime.py` SQLite 账本、风控闸门、断点恢复、对账；60s 真实采集 578 事件、0/2 笔成交两种会话均对账一致 |
+| P15 延迟探针 | TOOL_READY / BLOCKED_418 | `run_latency_probe.py` 可运行；本机出口被场馆侧 418，未取得样本，R-030 仍部分未闭合 |
 
 多方向后续台账见 `docs/STRATEGY_IDEA_REGISTER_2026-12-04.md`。
 

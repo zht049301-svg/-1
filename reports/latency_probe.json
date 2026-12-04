@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://fapi.binance.com/fapi/v1/time",
+  "samples": 0,
+  "status": "HTTP_418",
+  "detail": "I'm a teapot\uff08\u573a\u9986\u4fa7\u62d2\u7edd\uff0c\u672a\u91cd\u8bd5\uff09"
+}

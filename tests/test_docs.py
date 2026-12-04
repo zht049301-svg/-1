@@ -6,15 +6,15 @@ import csv
 from pathlib import Path
 
 
-def test_rtm_has_all_38_unique_requirements() -> None:
+def test_rtm_has_all_40_unique_requirements() -> None:
     root = Path(__file__).resolve().parents[1]
     with (root / "docs" / "RTM_IMPLEMENTATION_STATUS.csv").open(
         encoding="utf-8", newline=""
     ) as handle:
         rows = list(csv.DictReader(handle))
     ids = [row["requirement_id"] for row in rows]
-    assert len(ids) == 38
-    assert len(set(ids)) == 38
+    assert len(ids) == 40
+    assert len(set(ids)) == 40
     assert all(row["status"] for row in rows)
     assert all(row["evidence"] for row in rows)
 

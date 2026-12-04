@@ -10,6 +10,8 @@ import math
 import random
 from statistics import NormalDist
 
+import numpy as np
+
 
 def _ranks(values: list[float]) -> list[float]:
     order = sorted(range(len(values)), key=lambda index: values[index])
@@ -252,6 +254,256 @@ def hansen_spa_style(
         "block_size": block_size,
         "implementation": "SPA_STYLE_RECENTERED_BLOCK_BOOTSTRAP",
         "exact_hansen_2005": False,
+    }
+
+
+def newey_west_long_run_variance(values: np.ndarray, lag: int | None = None) -> float:
+    """Newey-West HAC long-run variance of the sample mean numerator.
+
+    Returns ``omega^2`` such that ``omega^2 / T`` estimates ``Var(mean)``.
+    The default lag follows the common ``4 * (T/100)^(2/9)`` rule.
+    """
+    array = np.asarray(values, dtype=float)
+    if array.ndim != 1 or array.size < 2:
+        raise ValueError("newey-west variance requires a 1-D series of length >= 2")
+    if not np.all(np.isfinite(array)):
+        raise ValueError("newey-west variance requires finite values")
+    n = int(array.size)
+    if lag is None:
+        lag = int(math.floor(4 * (n / 100) ** (2 / 9)))
+    lag = max(0, min(int(lag), n - 1))
+    centered = array - array.mean()
+    gamma0 = float(centered @ centered / n)
+    variance = gamma0
+    for k in range(1, lag + 1):
+        weight = 1.0 - k / (lag + 1.0)
+        gamma_k = float(centered[k:] @ centered[:-k] / n)
+        variance += 2.0 * weight * gamma_k
+    return max(0.0, variance)
+
+
+def politis_white_block_length(values: np.ndarray) -> float:
+    """Politis-White (2004) automatic expected block length.
+
+    This is a bounded implementation of the published rule: the
+    autocorrelation cut-off uses ``2*sqrt(log10(n)/n)`` and the final block
+    length is clipped to ``[1, min(3*sqrt(n), n/3)]``.  It is used only to
+    set the stationary-bootstrap mean block length, not as a test result.
+    """
+    array = np.asarray(values, dtype=float)
+    if array.ndim != 1 or array.size < 8:
+        return 1.0
+    if not np.all(np.isfinite(array)):
+        raise ValueError("block length requires finite values")
+    n = int(array.size)
+    centered = array - array.mean()
+    sigma2 = float(centered @ centered / n)
+    if sigma2 <= 1e-24:
+        return 1.0
+    b_max = max(1.0, min(3.0 * math.sqrt(n), n / 3.0))
+    kn = max(5, int(math.ceil(math.log10(n))))
+    m_max = int(math.ceil(math.sqrt(n))) + kn
+    cutoff = 2.0 * math.sqrt(math.log10(n) / n)
+    acf = np.correlate(centered, centered, mode="full")[n - 1 :] / (n * sigma2)
+    acf = np.clip(acf, -1.0, 1.0)
+    m = 0
+    for candidate in range(1, max(2, m_max)):
+        window = acf[candidate + 1 : candidate + 1 + kn]
+        if window.size and np.all(np.abs(window) < cutoff):
+            m = candidate
+            break
+    if m == 0:
+        m = max(1, int(math.ceil(math.sqrt(n))))
+    big_m = min(2 * m, n - 1)
+    g = 0.0
+    for k in range(1, big_m + 1):
+        t = k / big_m
+        lam = 1.0 if t <= 0.5 else 2.0 * (1.0 - t)
+        # G uses autocovariances (not unit-free autocorrelations) so that the
+        # ratio 2*G^2/D is dimensionless.
+        g += lam * k * acf[k] * sigma2
+    if g <= 0:
+        return 1.0
+    d = 4.0 / 3.0 * sigma2**2
+    block = (2.0 * g**2 / d) ** (1.0 / 3.0) * n ** (1.0 / 3.0)
+    return float(min(max(1.0, block), b_max))
+
+
+def stationary_bootstrap_indices(
+    length: int, block_probability: float, rng: np.random.Generator
+) -> np.ndarray:
+    """Politis-Romano stationary bootstrap index draw (mean block 1/p).
+
+    Vectorized: draw all geometric block lengths and starts up front, then
+    build the wrapped index sequence with ``repeat``/``cumsum``.
+    """
+    if length <= 0:
+        raise ValueError("length must be positive")
+    if not 0.0 < block_probability <= 1.0:
+        raise ValueError("block_probability must be in (0, 1]")
+    lengths = rng.geometric(block_probability, size=length).astype(np.int64)
+    cumulative = np.cumsum(lengths)
+    blocks = int(np.searchsorted(cumulative, length) + 1)
+    lengths = lengths[:blocks]
+    starts = rng.integers(0, length, size=blocks)
+    offsets = np.repeat(
+        starts - np.concatenate(([0], np.cumsum(lengths)[:-1])), lengths
+    )
+    positions = np.arange(int(lengths.sum()), dtype=np.int64)
+    return ((offsets + positions) % length)[:length].astype(np.int64)
+
+
+def stationary_kernel_weights(length: int, block_size: float) -> np.ndarray:
+    """Autocovariance weights implied by the stationary bootstrap.
+
+    Politis-Romano weighting: ``w_i = (1-i/T) rho^i + (i/T) rho^(T-i)`` with
+    ``rho = 1 - 1/block_size``.  These weights are symmetric, so the circular
+    autocovariances used by :func:`_stationary_long_run_variance` give the same
+    sum as the non-circular estimator.
+    """
+    if length < 2:
+        raise ValueError("length must be >= 2")
+    if block_size < 1.0:
+        raise ValueError("block_size must be >= 1")
+    rho = 1.0 - 1.0 / float(block_size)
+    lags = np.arange(length, dtype=float)
+    return (1.0 - lags / length) * rho**lags + (lags / length) * rho ** (
+        length - lags
+    )
+
+
+def _long_run_variance(sample: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    """Kernel long-run variance of each column (circular autocovariances)."""
+    array = np.asarray(sample, dtype=float)
+    if array.ndim != 2 or weights.ndim != 1:
+        raise ValueError("sample must be 2-D and weights 1-D")
+    observations = array.shape[0]
+    if weights.size != observations:
+        raise ValueError("weights length must match the sample")
+    centered = array - array.mean(axis=0, keepdims=True)
+    spectrum = np.fft.rfft(centered, axis=0)
+    autocovariance = (
+        np.fft.irfft(spectrum * np.conj(spectrum), n=observations, axis=0)
+        / observations
+    )
+    return np.maximum(
+        autocovariance[0] + 2.0 * (weights[1:] @ autocovariance[1:]), 0.0
+    )
+
+
+def hansen_spa_exact(
+    strategy_returns: list[list[float]] | np.ndarray,
+    *,
+    benchmark_returns: list[float] | np.ndarray | None = None,
+    iterations: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 20261204,
+    block_length: float | None = None,
+) -> dict:
+    """Hansen (2005) SPA test with stationary bootstrap.
+
+    Implements the studentized SPA statistic
+    ``max(0, max_k mean(d_k) / se_k)`` where ``d_k`` is the
+    strategy-minus-benchmark series and ``se_k`` is the square root of the
+    stationary-bootstrap kernel long-run variance divided by ``T``.
+
+    The bootstrap re-estimates ``se`` inside every replication and applies
+    Hansen's three recentering rules:
+
+    * lower: ``g_k = max(0, mean_k)``
+    * consistent: ``g_k = mean_k`` when ``mean_k >= -se_k*sqrt(2*log(log T))``,
+      otherwise ``0`` (the recommended p-value)
+    * upper: ``g_k = mean_k``
+
+    Block length defaults to the Politis-White (2004) rule.  The procedure
+    follows Hansen (2005) and the reference implementation in ``arch``; it is
+    a research test and does not model execution costs or capacity.
+
+    Scope: this reproduces the published SPA procedure as a research test.
+    It does not model transaction costs, capacity or live execution.
+    """
+    matrix = np.asarray(strategy_returns, dtype=float)
+    if matrix.ndim != 2 or matrix.shape[0] == 0 or matrix.shape[1] < 8:
+        raise ValueError("strategy_returns must be a K x T matrix with T >= 8")
+    if not np.all(np.isfinite(matrix)):
+        raise ValueError("strategy_returns must be finite")
+    if iterations <= 0 or not 0.0 < alpha < 1.0:
+        raise ValueError("invalid SPA iterations/alpha")
+    strategies, observations = matrix.shape
+    if benchmark_returns is None:
+        excess = matrix
+    else:
+        bench = np.asarray(benchmark_returns, dtype=float)
+        if bench.ndim != 1 or bench.size != observations:
+            raise ValueError("benchmark length mismatch")
+        if not np.all(np.isfinite(bench)):
+            raise ValueError("benchmark must be finite")
+        excess = matrix - bench
+    means = excess.mean(axis=1)
+    if block_length is None:
+        # Median across strategies is robust to a single series where the
+        # Politis-White quiet-zone search falls back to a noisy long block.
+        expected_block = float(
+            np.median([politis_white_block_length(row) for row in excess])
+        )
+    else:
+        expected_block = float(block_length)
+    expected_block = max(
+        1.0,
+        min(expected_block, 3.0 * math.sqrt(observations), observations / 2.0),
+    )
+    block_probability = 1.0 / expected_block
+    weights = stationary_kernel_weights(observations, expected_block)
+    full_variance = _long_run_variance(excess.T, weights)
+    floor = np.finfo(float).eps * max(1.0, float(full_variance.max()))
+    standard_errors = np.sqrt(np.maximum(full_variance, floor) / observations)
+    observed = float(max(0.0, float((means / standard_errors).max())))
+    threshold = -standard_errors * math.sqrt(2.0 * math.log(math.log(observations)))
+    valid = means >= threshold
+    upper_center = means.copy()
+    consistent_center = means.copy()
+    consistent_center[~valid] = 0.0
+    lower_center = np.maximum(means, 0.0)
+    centers = {
+        "lower": lower_center,
+        "consistent": consistent_center,
+        "upper": upper_center,
+    }
+    rng = np.random.default_rng(seed)
+    exceed = {key: 0 for key in centers}
+    for _ in range(iterations):
+        indices = stationary_bootstrap_indices(observations, block_probability, rng)
+        sample = excess[:, indices].T
+        boot_means = sample.mean(axis=0)
+        boot_variance = _long_run_variance(sample, weights)
+        degenerate = boot_variance <= floor
+        boot_variance = np.where(degenerate, full_variance, boot_variance)
+        boot_se = np.sqrt(np.maximum(boot_variance, floor) / observations)
+        for key, center in centers.items():
+            stats = (boot_means - center) / boot_se
+            if float(stats.max()) > observed:
+                exceed[key] += 1
+    p_values = {
+        key: (1.0 + count) / (iterations + 1.0) for key, count in exceed.items()
+    }
+    return {
+        "statistic": observed,
+        "p_value": p_values["consistent"],
+        "p_value_lower": p_values["lower"],
+        "p_value_consistent": p_values["consistent"],
+        "p_value_upper": p_values["upper"],
+        "alpha": alpha,
+        "pass": p_values["consistent"] < alpha,
+        "strategies": int(strategies),
+        "observations": int(observations),
+        "iterations": int(iterations),
+        "expected_block_length": expected_block,
+        "valid_strategies": int(valid.sum()),
+        "mean_excess": means.tolist(),
+        "standard_error": standard_errors.tolist(),
+        "implementation": "HANSEN_2005_SPA_STATIONARY_BOOTSTRAP",
+        "exact_hansen_2005": True,
+        "benchmark": "zero" if benchmark_returns is None else "supplied",
     }
 
 
